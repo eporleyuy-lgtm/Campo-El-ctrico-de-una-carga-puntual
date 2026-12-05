@@ -1,0 +1,3499 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campo Eléctrico de Cargas Puntuales · Física 3.º EMS · Liceo IPOLL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     1. VARIABLES DE DISEÑO Y TEMAS (MODO CLARO POR DEFECTO / MODO OSCURO)
+     ========================================================================== */
+  :root {
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f1f5f9;
+    --bg-code: #eef2ff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --accent-soft: #e0f2fe;
+    --pos-color: #e11d48;
+    --pos-soft: #ffe4e6;
+    --neg-color: #2563eb;
+    --neg-soft: #dbeafe;
+    --zero-color: #64748b;
+    --vec-net: #ea580c;
+    --ok-color: #15803d;
+    --ok-soft: #dcfce7;
+    --err-color: #b91c1c;
+    --err-soft: #fee2e2;
+    --divider-thick: #0284c7;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg-page: #0b1120;
+    --bg-surface: #111827;
+    --bg-surface-alt: #1e293b;
+    --bg-code: #172554;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-subtle: #1e293b;
+    --border-strong: #334155;
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --pos-color: #fb7185;
+    --pos-soft: rgba(251, 113, 133, 0.16);
+    --neg-color: #60a5fa;
+    --neg-soft: rgba(96, 165, 250, 0.16);
+    --zero-color: #94a3b8;
+    --vec-net: #fb923c;
+    --ok-color: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.15);
+    --err-color: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.15);
+    --divider-thick: #38bdf8;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Notación vectorial con flecha arriba para vectores */
+  .vec {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: baseline;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 600;
+    margin: 0 1px;
+  }
+  .vec::before {
+    content: "→";
+    font-style: normal;
+    font-size: 0.72em;
+    line-height: 0.6;
+    margin-bottom: 1px;
+    font-weight: 700;
+  }
+
+  /* Módulo escalar: letra sin flecha superior */
+  .mod {
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  /* Estética limpia para raíz cuadrada que abarca toda la expresión bajo el radical */
+  .sqrt {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .sqrt-rad {
+    font-size: 1.15em;
+    line-height: 1;
+    margin-right: 1px;
+    font-weight: 600;
+  }
+  .sqrt-body {
+    border-top: 1.6px solid currentColor;
+    padding: 1px 4px 0 2px;
+    line-height: 1.25;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ==========================================================================
+     2. ENCABEZADO INSTITUCIONAL FIJO
+     ========================================================================== */
+  header.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem 1.25rem;
+  }
+
+  .top-bar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .title-block h1 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .badge-topic {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .meta-line {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+    font-weight: 500;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .btn-hdr {
+    min-height: 40px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.15s ease;
+  }
+
+  .btn-hdr:hover {
+    background-color: var(--bg-surface-alt);
+    border-color: var(--accent);
+  }
+
+  /* ==========================================================================
+     3. CONTENEDOR PRINCIPAL Y PESTAÑAS DE NAVEGACIÓN
+     ========================================================================== */
+  main.container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.1rem 1.25rem 3rem;
+  }
+
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    border-radius: 9px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .tab-btn.active {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .global-score-pill {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .global-score-pill span.score-val {
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==========================================================================
+     4. LAYOUT RESPONSIVE DIFERENCIADO (<768px vs >=768px)
+     ========================================================================== */
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .sim-layout {
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+      align-items: start;
+    }
+  }
+
+  .math-split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .math-split-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  .card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.15rem;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+    background-color: var(--bg-surface);
+  }
+
+  canvas.sim-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  canvas.sim-canvas:active {
+    cursor: grabbing;
+  }
+
+  .canvas-caption {
+    margin-top: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .legend-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.79rem;
+    margin-top: 0.45rem;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .dot-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ==========================================================================
+     5. CONTROLES, SLIDERS Y TELEMETRÍA
+     ========================================================================== */
+  .control-group {
+    margin-bottom: 0.9rem;
+  }
+
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .control-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    outline: none;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .btn-ctrl {
+    min-height: 42px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface-alt);
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .btn-ctrl:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .btn-ctrl.primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-ctrl.primary:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .btn-ctrl.pos {
+    border-color: var(--pos-color);
+    color: var(--pos-color);
+    background-color: var(--pos-soft);
+  }
+
+  .btn-ctrl.neg {
+    border-color: var(--neg-color);
+    color: var(--neg-color);
+    background-color: var(--neg-soft);
+  }
+
+  .check-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    min-height: 36px;
+    padding: 0.25rem 0.6rem;
+    border-radius: 7px;
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .check-item input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .charge-item-box {
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .charge-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .btn-del-q {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .btn-del-q:hover {
+    border-color: var(--err-color);
+    color: var(--err-color);
+  }
+
+  .telemetry-box {
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 0.95rem;
+    margin-top: 0.65rem;
+  }
+
+  .telemetry-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tel-cell {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .tel-cell-lbl {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .tel-cell-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .num-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .num-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .num-field input[type="number"],
+  .num-field select {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.32rem 0.55rem;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+  }
+
+  .vec-card-mini {
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .vec-card-mini.vec-a {
+    border-left: 4px solid var(--pos-color);
+  }
+
+  .vec-card-mini.vec-b {
+    border-left: 4px solid var(--neg-color);
+  }
+
+  .vec-card-mini-title {
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ==========================================================================
+     6. ANDAMIAJE PROCEDIMENTAL (CUADERNO VS CALCULADORA CIENTÍFICA)
+     ========================================================================== */
+  .scaffolding-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .scaffolding-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .scaffold-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.1rem;
+  }
+
+  .scaffold-card.calc {
+    border-left-color: var(--vec-net);
+  }
+
+  .scaffold-card h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .step-box {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    background-color: var(--bg-surface-alt);
+    border-radius: 8px;
+    padding: 0.75rem 0.85rem;
+    line-height: 1.65;
+  }
+
+  .proc-block {
+    border-bottom: 1px dashed var(--border-strong);
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .proc-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .proc-step-title {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .calc-keys {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    background-color: var(--bg-code);
+    color: var(--accent);
+    padding: 0.22rem 0.48rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    margin-top: 0.25rem;
+    word-break: break-word;
+  }
+
+  /* ==========================================================================
+     7. BLOQUES DE INDAGACIÓN, SELECTOR DE ORIENTACIÓN Y DIBUJOS SVG (0 A 10)
+     ========================================================================== */
+  .pedagogy-section {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section-head-score {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-head-score h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .section-head-score p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+  }
+
+  .score-badge {
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .track-selector-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .track-selector-info {
+    flex: 1 1 260px;
+  }
+
+  .track-selector-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: block;
+  }
+
+  .track-selector-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+  }
+
+  .track-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .btn-track {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .btn-track:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .btn-track.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .question-card {
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+  }
+
+  .q-prompt {
+    font-size: 0.91rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .q-diagram-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 0.65rem;
+    margin-bottom: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-diagram-box svg {
+    width: 100%;
+    max-width: 490px;
+    height: auto;
+    display: block;
+  }
+
+  .q-diagram-caption {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    text-align: center;
+  }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .opt-btn {
+    min-height: 44px;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+    opacity: 0.95;
+  }
+
+  .opt-btn.correct {
+    background-color: var(--ok-soft);
+    border-color: var(--ok-color);
+    color: var(--ok-color);
+    font-weight: 700;
+  }
+
+  .opt-btn.wrong {
+    background-color: var(--err-soft);
+    border-color: var(--err-color);
+    color: var(--err-color);
+    font-weight: 700;
+  }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .feedback-box {
+    margin-top: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background-color: var(--ok-soft);
+    border: 1px solid var(--ok-color);
+    color: var(--text-primary);
+  }
+
+  .feedback-box.err {
+    background-color: var(--err-soft);
+    border: 1px solid var(--err-color);
+    color: var(--text-primary);
+  }
+
+  /* Separador horizontal grueso obligatorio (4px) entre preguntas */
+  hr.q-divider {
+    border: none;
+    height: 4px;
+    background-color: var(--divider-thick);
+    border-radius: 2px;
+    margin: 1.25rem 0;
+    opacity: 0.85;
+  }
+
+  /* ==========================================================================
+     8. ALCANCE EPISTEMOLÓGICO Y GUÍA DOCENTE MODAL
+     ========================================================================== */
+  .model-note {
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.6);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-dialog {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    max-width: 780px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .modal-body h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0.95rem 0 0.35rem;
+  }
+
+  .modal-body p, .modal-body li {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+    line-height: 1.58;
+  }
+
+  .modal-body ul, .modal-body ol {
+    padding-left: 1.3rem;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ENCABEZADO INSTITUCIONAL FIJO
+       ======================================================================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="title-block">
+        <h1>
+          Campo Eléctrico de Cargas Puntuales
+          <span class="badge-topic">Electrostática</span>
+        </h1>
+        <div class="meta-line">Física · 3.º EMS · Liceo IPOLL · Prof. Ernesto Medeiros</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-hdr" id="btnOpenGuide" aria-label="Abrir guía docente">
+          📘 Guía docente
+        </button>
+        <button type="button" class="btn-hdr" id="btnThemeToggle" aria-label="Alternar modo claro u oscuro">
+          🌙 Modo oscuro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENEDOR PRINCIPAL
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- Alcance explícito del modelo idealizado -->
+    <div class="model-note">
+      <strong>Alcance del modelo físico idealizado:</strong> Se consideran cargas eléctricas puntuales en reposo (electrostática) inmersas en el vacío o aire seco, con constante de Coulomb <span class="mono">k = 9,0 × 10⁹ N·m²/C²</span>, sin presencia de medios dieléctricos ni campos externos adicionales. <strong>Notación:</strong> los símbolos con flecha arriba (<span class="vec">E</span>, <span class="vec">E</span><sub>1</sub>, <span class="vec">E</span><sub>2</sub>, <span class="vec">R</span>) representan vectores; sin flecha arriba (<span class="mod">E</span>, <span class="mod">E</span><sub>1</sub>, <span class="mod">E</span><sub>2</sub>, <span class="mod">R</span>) representan su módulo. Los ángulos se miden respecto a la <strong>horizontal</strong>.
+    </div>
+
+    <!-- Barra de pestañas progresivas -->
+    <nav class="tabs-bar" aria-label="Secciones de la actividad">
+      <div class="tabs-list">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          1. Una Carga Puntual y Líneas de Campo
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          2. Dos Cargas en una Recta (Superposición)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          3. Practicar (Autoevaluación)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab4">
+          4. Matemáticas (Vectores)
+        </button>
+      </div>
+      <div class="global-score-pill">
+        Calificación global: <span class="score-val" id="globalScoreDisplay">0.0 / 10</span>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         PESTAÑA 1: FUNDAMENTOS, UNA CARGA PUNTUAL Y LÍNEAS DE CAMPO
+         ====================================================================== -->
+    <section id="tab1" class="tab-panel active">
+      <div class="sim-layout">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Líneas de Campo y Sensor Vectorial <span class="vec">E</span></span>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">1 cuadro = 0,50 metros</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas1" class="sim-canvas" width="760" height="470"></canvas>
+          </div>
+          <div class="canvas-caption">
+            <span>💡 <strong>Interacción:</strong> Arrastrá la carga fuente o el punto sensor <em>P</em> por todo el plano.</span>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--pos-color);"></span>Carga positiva (+<em>q</em>)</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--neg-color);"></span>Carga negativa (−<em>q</em>)</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--vec-net);"></span>Punto sensor <em>P</em> y vector <span class="vec">E</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Exploración Cualitativa y Radial</span>
+            <button type="button" class="btn-hdr" id="btnReset1" style="min-height:34px; font-size:0.78rem;">Reiniciar</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ctrl primary" id="btnPreset1Single">1 Carga Aislada</button>
+            <button type="button" class="btn-ctrl" id="btnPreset1Dipole">Dipolo (+ / −)</button>
+            <button type="button" class="btn-ctrl" id="btnPreset1Same">Dos Iguales (+ / +)</button>
+          </div>
+
+          <div class="check-row">
+            <label class="check-item">
+              <input type="checkbox" id="chkLines1" checked>
+              Dibujar líneas de campo
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkGrid1" checked>
+              Cuadrícula y ejes
+            </label>
+          </div>
+
+          <div class="charge-item-box">
+            <div class="charge-item-header">
+              <span>Carga fuente <em>q</em><sub>1</sub></span>
+              <span class="control-val" id="lblQ1Tab1">+1,0 μC (4 líneas)</span>
+            </div>
+            <input type="range" id="rngQ1Tab1" min="-8" max="8" step="0.5" value="1">
+          </div>
+
+          <div id="boxQ2Tab1" class="charge-item-box" style="display:none;">
+            <div class="charge-item-header">
+              <span>Segunda carga <em>q</em><sub>2</sub></span>
+              <span class="control-val" id="lblQ2Tab1">−1,0 μC (4 líneas)</span>
+            </div>
+            <input type="range" id="rngQ2Tab1" min="-8" max="8" step="0.5" value="-1">
+          </div>
+
+          <div class="num-grid-2">
+            <div class="num-field">
+              <label for="inpPx1">Posición <em>x<sub>P</sub></em> (metros)</label>
+              <input type="number" id="inpPx1" step="0.1" min="-3.5" max="3.5" value="1.5">
+            </div>
+            <div class="num-field">
+              <label for="inpPy1">Posición <em>y<sub>P</sub></em> (metros)</label>
+              <input type="number" id="inpPy1" step="0.1" min="-2.2" max="2.2" value="0.0">
+            </div>
+          </div>
+
+          <div class="telemetry-box">
+            <div class="telemetry-title">
+              <span>Lectura en el punto <em>P</em></span>
+              <span>Unidades del SI</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Distancia <em>r</em> a <em>q</em><sub>1</sub></span>
+                <span class="tel-cell-val" id="telR1">1,50 metros</span>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Módulo <span class="mod">E</span></span>
+                <span class="tel-cell-val" id="telEMag1">4,00 × 10³ N/C</span>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Componente <em>E<sub>x</sub></em></span>
+                <span class="tel-cell-val" id="telEx1">+4,00 × 10³ N/C</span>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Componente <em>E<sub>y</sub></em></span>
+                <span class="tel-cell-val" id="telEy1">0,00 N/C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pedagogy-section">
+        <div class="section-head-score">
+          <div>
+            <h2>Actividades de Indagación Guiada — Pestaña 1</h2>
+            <p>Observá el trazado de las líneas de campo y la dirección y el sentido del vector <span class="vec">E</span> antes de responder.</p>
+          </div>
+          <div class="score-badge" id="scoreBadgeTab1">Puntaje Pestaña 1: 0.0 / 10</div>
+        </div>
+        <div id="questionsTab1"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: DOS CARGAS EN UNA RECTA (MODELO BASE Y SUPERPOSICIÓN)
+         ====================================================================== -->
+    <section id="tab2" class="tab-panel">
+      <div class="sim-layout">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Superposición Vectorial en el Punto <em>P</em></span>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">k = 9,0 × 10⁹ N·m²/C²</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas2" class="sim-canvas" width="760" height="470"></canvas>
+          </div>
+          <div class="canvas-caption">
+            <span>🎯 <strong>Modelo base:</strong> Dos cargas sobre el eje horizontal (<em>x</em>) y punto <em>P</em> sobre la misma recta.</span>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--pos-color);"></span>Campo de carga (+)</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--neg-color);"></span>Campo de carga (−)</span>
+            <span class="legend-item"><span class="dot-swatch" style="background:var(--vec-net);"></span>Resultante <span class="vec">E</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Parámetros Cuantitativos</span>
+            <button type="button" class="btn-hdr" id="btnReset2" style="min-height:34px; font-size:0.78rem;">Restablecer recta base</button>
+          </div>
+
+          <div class="control-label" style="margin-bottom:0.25rem;">
+            <span>Posición del punto <em>P</em> sobre la recta (en metros)</span>
+          </div>
+          <div class="num-grid-2">
+            <div class="num-field">
+              <label for="inpPx2">Posición <em>x<sub>P</sub></em> (metros)</label>
+              <input type="number" id="inpPx2" step="0.1" min="-3.5" max="3.5" value="0.0">
+            </div>
+            <div class="num-field">
+              <label for="inpPy2">Posición <em>y<sub>P</sub></em> (metros)</label>
+              <input type="number" id="inpPy2" step="0.1" min="-2.2" max="2.2" value="0.0" disabled>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label class="check-item">
+              <input type="checkbox" id="chkSeparateLanes" checked>
+              Separar vectores en carriles
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkFree2D">
+              Liberar plano 2D (<em>y</em> ≠ 0)
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkGeomSum" checked>
+              Línea punteada de suma geométrica
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkLines2">
+              Líneas de campo
+            </label>
+          </div>
+
+          <div class="control-label" style="margin-bottom:0.35rem;">
+            <span>Cargas puntuales (<em>q<sub>i</sub></em>)</span>
+            <div style="display:flex; gap:0.35rem;">
+              <button type="button" class="btn-ctrl pos" id="btnAddPos2" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.76rem;">+ Carga (+)</button>
+              <button type="button" class="btn-ctrl neg" id="btnAddNeg2" style="min-height:30px; padding:0.2rem 0.55rem; font-size:0.76rem;">+ Carga (−)</button>
+            </div>
+          </div>
+
+          <div id="chargesList2"></div>
+
+          <div class="telemetry-box">
+            <div class="telemetry-title">
+              <span>Campo eléctrico neto en <em>P</em></span>
+              <span>Unidades del SI</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Módulo neto <span class="mod">E</span></span>
+                <span class="tel-cell-val" id="telNetMag2">0,00 N/C</span>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Ángulo con la horizontal</span>
+                <span class="tel-cell-val" id="telNetAng2">0,0°</span>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Suma horizontal <em>E<sub>x</sub></em></span>
+                <span class="tel-cell-val" id="telNetEx2">0,00 N/C</span>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell-lbl">Suma vertical <em>E<sub>y</sub></em></span>
+                <span class="tel-cell-val" id="telNetEy2">0,00 N/C</span>
+              </div>
+            </div>
+            <div id="telIndividualList2" style="margin-top:0.55rem; font-size:0.8rem; color:var(--text-secondary);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scaffolding-grid">
+        <div class="scaffold-card">
+          <h3>📓 En el cuaderno (Componentes <em>E<sub>ix</sub></em>, <em>E<sub>iy</sub></em>, suma y ángulo con la horizontal)</h3>
+          <div class="step-box" id="notebookSteps2"></div>
+        </div>
+        <div class="scaffold-card calc">
+          <h3>🧮 En la calculadora científica (Generalización con índice <em>i</em> y ángulo)</h3>
+          <div class="step-box" id="calculatorSteps2"></div>
+        </div>
+      </div>
+
+      <div class="pedagogy-section">
+        <div class="section-head-score">
+          <div>
+            <h2>Actividades de Indagación Guiada — Pestaña 2</h2>
+            <p>Analizá la suma vectorial sobre una recta y luego explorá qué ocurre al liberar el plano bidimensional.</p>
+          </div>
+          <div class="score-badge" id="scoreBadgeTab2">Puntaje Pestaña 2: 0.0 / 10</div>
+        </div>
+        <div id="questionsTab2"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: PRACTICAR (SELECTOR DE ORIENTACIÓN CT / CV + DIBUJOS)
+         ====================================================================== -->
+    <section id="tab3" class="tab-panel">
+      <div class="pedagogy-section">
+        <div class="section-head-score">
+          <div>
+            <h2>Práctica de Transferencia · 3.º EMS</h2>
+            <p>Seleccioná tu orientación y resolvé los problemas apoyándote en los esquemas gráficos y <span class="mono">k = 9,0 × 10⁹ N·m²/C²</span>.</p>
+          </div>
+          <div class="score-badge" id="scoreBadgeTab3">Puntaje Práctica: 0.0 / 10</div>
+        </div>
+
+        <!-- Selector de orientación para el estudiante -->
+        <div class="track-selector-bar" role="region" aria-label="Selector de orientación de 3.º EMS">
+          <div class="track-selector-info">
+            <span class="track-selector-label">Seleccioná tu orientación de 3.º EMS:</span>
+            <p class="track-selector-desc" id="trackDescText">
+              <strong>Ciencias de la Vida (CV):</strong> Cargas puntuales situadas sobre una misma recta (superposición colineal en una dimensión).
+            </p>
+          </div>
+          <div class="track-btn-group">
+            <button type="button" class="btn-track active" id="btnTrackCV" data-track="CV">
+              🧬 Ciencias de la Vida (CV)
+            </button>
+            <button type="button" class="btn-track" id="btnTrackCT" data-track="CT">
+              📐 Ciencia y Tecnología (CT)
+            </button>
+          </div>
+        </div>
+
+        <div id="questionsTab3"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4: MATEMÁTICAS (DESCOMPOSICIÓN DE UN VECTOR / SUMA DE VECTORES)
+         ====================================================================== -->
+    <section id="tab4" class="tab-panel">
+      <div class="math-split-grid">
+        <!-- Lado izquierdo: Descomposición de un vector -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Izquierda · Descomposición de un Vector <span class="vec">V</span></span>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">Ángulo respecto a la horizontal</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvasMathDecomp" class="sim-canvas" width="600" height="350"></canvas>
+          </div>
+          <div class="canvas-caption">
+            <span>📐 Proyecciones sobre la horizontal (<em>V<sub>x</sub></em>) y la vertical (<em>V<sub>y</sub></em>) con arco de ángulo <em>α</em>.</span>
+          </div>
+
+          <div class="control-group" style="margin-top:0.75rem;">
+            <div class="control-label">
+              <span>Módulo <span class="mod">V</span> del vector <span class="vec">V</span></span>
+              <span class="control-val" id="lblMathMag">100 N/C</span>
+            </div>
+            <input type="range" id="rngMathMag" min="20" max="200" step="10" value="100">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Ángulo <em>α</em> respecto a la horizontal</span>
+              <span class="control-val" id="lblMathAng">35,0°</span>
+            </div>
+            <input type="range" id="rngMathAng" min="0" max="90" step="5" value="35">
+          </div>
+
+          <div class="btn-row" id="mathLeftSignBtns">
+            <button type="button" class="btn-ctrl primary" id="btnMathSign1">+<em>V<sub>x</sub></em> / +<em>V<sub>y</sub></em></button>
+            <button type="button" class="btn-ctrl" id="btnMathSign2">−<em>V<sub>x</sub></em> / +<em>V<sub>y</sub></em></button>
+            <button type="button" class="btn-ctrl" id="btnMathSign3">−<em>V<sub>x</sub></em> / −<em>V<sub>y</sub></em></button>
+            <button type="button" class="btn-ctrl" id="btnMathSign4">+<em>V<sub>x</sub></em> / −<em>V<sub>y</sub></em></button>
+          </div>
+
+          <div class="telemetry-box">
+            <div class="step-box" id="mathDecompFormula"></div>
+          </div>
+        </div>
+
+        <!-- Lado derecho: Suma de dos vectores (Módulo + Ángulo con la horizontal -> Planteo de componentes -> Suma) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Derecha · Suma de Dos Vectores (<span class="vec">A</span> + <span class="vec">B</span> = <span class="vec">R</span>)</span>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">De módulo y ángulo a componentes</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvasMathSum" class="sim-canvas" width="600" height="350"></canvas>
+          </div>
+          <div class="canvas-caption">
+            <span>➕ Arcos angulares <em>α<sub>A</sub></em> y <em>α<sub>B</sub></em> respecto a la horizontal y cierre geométrico punteado.</span>
+          </div>
+
+          <!-- Configuración Vector A -->
+          <div class="vec-card-mini vec-a" style="margin-top:0.75rem;">
+            <div class="vec-card-mini-title">
+              <span style="color:var(--pos-color);">Vector <span class="vec">A</span></span>
+              <span class="mono" style="font-size:0.77rem;" id="lblSummaryA"><span class="mod">A</span> = 100 · α_A = 30°</span>
+            </div>
+            <div class="num-grid-2" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom:0;">
+              <div class="num-field">
+                <label for="inpAMag">Módulo <span class="mod">A</span></label>
+                <input type="number" id="inpAMag" min="10" max="200" step="10" value="100">
+              </div>
+              <div class="num-field">
+                <label for="inpAAng">Ángulo <em>α<sub>A</sub></em> (°)</label>
+                <input type="number" id="inpAAng" min="0" max="90" step="5" value="30">
+              </div>
+              <div class="num-field">
+                <label for="selASign">Sentidos en ejes</label>
+                <select id="selASign">
+                  <option value="1,1" selected>+x / +y (↗)</option>
+                  <option value="-1,1">−x / +y (↖)</option>
+                  <option value="-1,-1">−x / −y (↙)</option>
+                  <option value="1,-1">+x / −y (↘)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuración Vector B -->
+          <div class="vec-card-mini vec-b">
+            <div class="vec-card-mini-title">
+              <span style="color:var(--neg-color);">Vector <span class="vec">B</span></span>
+              <span class="mono" style="font-size:0.77rem;" id="lblSummaryB"><span class="mod">B</span> = 80 · α_B = 60°</span>
+            </div>
+            <div class="num-grid-2" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom:0;">
+              <div class="num-field">
+                <label for="inpBMag">Módulo <span class="mod">B</span></label>
+                <input type="number" id="inpBMag" min="10" max="200" step="10" value="80">
+              </div>
+              <div class="num-field">
+                <label for="inpBAng">Ángulo <em>α<sub>B</sub></em> (°)</label>
+                <input type="number" id="inpBAng" min="0" max="90" step="5" value="60">
+              </div>
+              <div class="num-field">
+                <label for="selBSign">Sentidos en ejes</label>
+                <select id="selBSign">
+                  <option value="1,1">+x / +y (↗)</option>
+                  <option value="-1,1" selected>−x / +y (↖)</option>
+                  <option value="-1,-1">−x / −y (↙)</option>
+                  <option value="1,-1">+x / −y (↘)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desarrollo completo: Descomposición -> Suma de componentes -> Módulo -> Ángulo -->
+          <div class="telemetry-box">
+            <div class="step-box" id="mathSumFormula"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL DE GUÍA DOCENTE COMPLETA Y DETALLADA
+       ======================================================================== -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="guideTitle">📘 Guía Docente · Campo Eléctrico de Cargas Puntuales (3.º EMS)</h2>
+        <button type="button" class="btn-hdr" id="btnCloseGuide" style="min-height:36px;">Cerrar ✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Fundamentación epistemológica y enfoque didáctico</h3>
+        <p>El concepto de campo eléctrico suele presentarse en la enseñanza media como una fórmula aislada (<span class="mono">E = k · |q| / r²</span>) o como una “fuerza por unidad de carga” sin construir primero el sentido físico del campo como propiedad espacial asociada a las distribuciones de carga ni el carácter vectorial de la superposición. Esta secuencia propone una <strong>indagación guiada por etapas</strong>: comienza con la exploración cualitativa y geométrica de una carga puntual aislada y sus líneas de campo (Pestaña 1), continúa con la superposición vectorial de campos sobre una recta y su apertura al plano bidimensional (Pestaña 2), consolida la transferencia conceptual diferenciada por orientación de 3.º EMS con esquemas gráficos (Pestaña 3) y ofrece un espacio de refuerzo matemático para descomponer y sumar vectores desde su módulo y ángulo respecto a la horizontal (Pestaña 4).</p>
+        <p>Se busca que el estudiante distinga con claridad entre el <strong>principio físico de superposición</strong> (<span class="vec">E</span> = <span class="vec">E</span>₁ + <span class="vec">E</span>₂ + …), que siempre es una suma vectorial, y la <strong>cuenta algebraica</strong> para hallar el módulo o las componentes según la geometría del problema (vectores en la misma dirección o en direcciones perpendiculares o inclinadas). Asimismo, se sostiene de forma sistemática la distinción en español entre <strong>dirección</strong> (la recta soporte o línea de acción, caracterizada por su inclinación o ángulo respecto a una recta de referencia) y <strong>sentido</strong> (hacia qué lado sobre esa dirección apunta la flecha, por ejemplo hacia +<em>x</em> o −<em>x</em>, hacia +<em>y</em> o −<em>y</em>, o alejándose/acercándose a una carga).</p>
+
+        <h3>2. Supuestos, alcance y límites del modelo idealizado</h3>
+        <ul>
+          <li><strong>Cargas puntuales en reposo (electrostática):</strong> Las cargas fuente se modelan como puntos geométricos estacionarios, omitiendo efectos magnéticos debidos al movimiento de cargas o radiación electromagnética.</li>
+          <li><strong>Medio idealizado (vacío o aire seco):</strong> Se utiliza la constante de Coulomb <span class="mono">k = 9,0 × 10⁹ N·m²/C²</span>, sin considerar polarización de medios dieléctricos ni presencia de conductores cercanos con redistribución de carga inducida.</li>
+          <li><strong>Proporcionalidad estricta de líneas de campo:</strong> Se adopta internamente la escala de <strong>2 líneas para 0,5 μC y 4 líneas para 1,0 μC</strong> (4 líneas por microcoulomb), preservando la simetría radial y la conservación del flujo entre cargas de signo opuesto.</li>
+          <li><strong>Representación visual escalada:</strong> En los lienzos <code>&lt;canvas&gt;</code>, los vectores se dibujan con longitud proporcional a la escala activa del cuadro para facilitar la lectura comparativa y evitar flechas microscópicas o desbordadas; los valores numéricos en unidades del Sistema Internacional se consultan en los cuadros informativos externos.</li>
+        </ul>
+
+        <h3>3. Notación vectorial, componentes, ángulos y distinción Cuaderno vs. Calculadora</h3>
+        <ul>
+          <li><strong>Vectores vs. módulos:</strong> Todo símbolo con flecha arriba (<span class="vec">E</span>, <span class="vec">E</span>₁, <span class="vec">E</span>₂, <span class="vec">R</span>, <span class="vec">A</span>, <span class="vec">B</span>) designa un vector; el mismo símbolo sin flecha arriba (<span class="mod">E</span>, <span class="mod">E</span>₁, <span class="mod">E</span>₂, <span class="mod">R</span>, <span class="mod">A</span>, <span class="mod">B</span>) designa su módulo escalar no negativo.</li>
+          <li><strong>Dirección, sentido y componentes en ambos ejes:</strong> Se trabaja explícitamente con las proyecciones en el eje <em>x</em> y en el eje <em>y</em>, asignando el signo (+ o −) a cada componente según el sentido geométrico de la flecha del campo sobre su dirección (alejándose de carga positiva o acercándose a carga negativa).</li>
+          <li><strong>Ángulos respecto a la horizontal:</strong> Al determinar el ángulo agudo de referencia <em>α</em> que define la inclinación respecto a la horizontal, en el cuaderno se plantea <span class="mono">arctg(α) = |E_y| / |E_x|</span> y en la calculadora científica (en modo <strong>DEG</strong>) se utiliza la secuencia con <span class="mono">SHIFT</span> (o <span class="mono">INV</span>) + <span class="mono">tan</span>. Si una componente es nula, se analiza directamente la dirección sobre el eje correspondiente y el sentido según el signo de la componente no nula.</li>
+        </ul>
+
+        <h3>4. Errores conceptuales frecuentes en el aula</h3>
+        <ul>
+          <li><strong>Sustituir el signo de la carga dentro del módulo <span class="mod">E</span>:</strong> Usar una carga negativa para obtener un “módulo negativo” en vez de emplear |<em>q</em>| para el módulo y determinar el sentido de la flecha (acercándose hacia la carga negativa).</li>
+          <li><strong>Confundir dirección con sentido o sumar módulos escalares sin atender a la dirección:</strong> Sumar <span class="mod">E</span>₁ + <span class="mod">E</span>₂ cuando los vectores tienen distinta dirección o cuando tienen la misma dirección pero sentidos opuestos, o no proyectar en los ejes <em>x</em> e <em>y</em> antes de sumar.</li>
+          <li><strong>Confundir la distancia entre cargas con la distancia de cada carga al punto <em>P</em>:</strong> Al ubicar <em>P</em> en posiciones asimétricas, tomar una única distancia común en lugar de calcular <em>r</em>₁ y <em>r</em>₂ por separado.</li>
+          <li><strong>Errores operativos en la calculadora científica:</strong> Olvidar el modo <strong>DEG</strong>, omitir paréntesis al dividir o elevar al cuadrado potencias de diez (<span class="mono">× 10⁻⁶</span>, <span class="mono">× 10⁹</span>).</li>
+        </ul>
+
+        <h3>5. Estrategias de atención a la diversidad (DUA) y diferenciación por orientación</h3>
+        <ol>
+          <li><strong>Exploración cualitativa inicial (15–20 min · Pestaña 1):</strong> Pedir a los estudiantes que arrastren el punto sensor <em>P</em> y varíen el signo y el valor de <em>q</em>₁ (en pasos de 0,5 μC) antes de introducir cálculos, observando cómo se duplica o triplica la densidad de líneas de campo.</li>
+          <li><strong>Superposición en una recta y paso a 2D (20–25 min · Pestaña 2):</strong> Trabajar primero con dos cargas en el eje <em>x</em> comparando puntos entre cargas y fuera de ellas, contrastando el planteo en el cuaderno con las secuencias de teclas en la calculadora; luego habilitar el plano 2D para observar la descomposición y suma de componentes.</li>
+          <li><strong>Transferencia diferenciada por orientación (15–20 min · Pestaña 3 y Pestaña 4):</strong> En <strong>Ciencias de la Vida (CV)</strong> se evalúan configuraciones colineales sobre una misma recta con apoyo de esquemas geométricos; en <strong>Ciencia y Tecnología (CT)</strong> se incorporan configuraciones no colineales en el plano con descomposición trigonométrica y suma vectorial 2D, apoyadas por la Pestaña 4 (Matemáticas).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ==========================================================================
+  // CONSTANTES FÍSICAS Y UTILIDADES DE FORMATO
+  // ==========================================================================
+  const K_COULOMB = 9.0e9;
+  const PIXELS_PER_METER = 100;
+  // Escala interna fija y físicamente consistente: 2 líneas para 0,5 μC y 4 líneas para 1,0 μC (4 líneas por μC)
+  const LINES_PER_MICRO_C = 4;
+
+  function linesCountForQ(qMicroC) {
+    const absQ = Math.abs(qMicroC);
+    if (absQ < 0.05) return 0;
+    return Math.round(absQ * LINES_PER_MICRO_C);
+  }
+
+  function formatChargeWithLines(qMicroC) {
+    const s = qMicroC > 0.02 ? '+' : (qMicroC < -0.02 ? '−' : '');
+    const nLines = linesCountForQ(qMicroC);
+    const lineWord = nLines === 1 ? 'línea' : 'líneas';
+    return `${s}${fmtComma(Math.abs(qMicroC), 1)} μC (${nLines} ${lineWord})`;
+  }
+
+  function fmtComma(num, decimals) {
+    return num.toFixed(decimals).replace('.', ',');
+  }
+
+  function fmtSignedNum(num, decimals = 1) {
+    if (Math.abs(num) < 1e-6) return "0,0";
+    const sign = num > 0 ? "+" : "−";
+    return sign + fmtComma(Math.abs(num), decimals);
+  }
+
+  function fmtMetersWord(num, decimals = 2) {
+    const absVal = Math.abs(num);
+    const unitWord = Math.abs(absVal - 1.0) < 1e-6 ? "metro" : "metros";
+    return fmtComma(absVal, decimals) + " " + unitWord;
+  }
+
+  function fmtSci(val, decimals = 2) {
+    if (Math.abs(val) < 1e-4) return "0,00";
+    const exp = Math.floor(Math.log10(Math.abs(val)));
+    if (exp >= -2 && exp <= 3) {
+      return fmtComma(val, decimals);
+    }
+    const mantissa = val / Math.pow(10, exp);
+    return fmtComma(mantissa, decimals) + " × 10" + toSuperscript(exp);
+  }
+
+  function toSuperscript(n) {
+    const map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    return String(n).split('').map(c => map[c] || c).join('');
+  }
+
+  function formatSignedSci(val) {
+    if (Math.abs(val) < 1e-4) return "0,00 N/C";
+    const sign = val > 0 ? "+" : "−";
+    return sign + fmtSci(Math.abs(val), 2) + " N/C";
+  }
+
+  function htmlSqrtSumSquares(termA, termB) {
+    return `<span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">(${termA})² + (${termB})²</span></span>`;
+  }
+
+  function getThemeColors() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      isDark,
+      bg: isDark ? '#111827' : '#ffffff',
+      gridMinor: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.22)',
+      gridAxis: isDark ? 'rgba(148, 163, 184, 0.42)' : 'rgba(71, 85, 105, 0.38)',
+      fieldLine: isDark ? '#38bdf8' : '#0369a1',
+      pos: isDark ? '#fb7185' : '#e11d48',
+      neg: isDark ? '#60a5fa' : '#2563eb',
+      zero: isDark ? '#94a3b8' : '#64748b',
+      net: isDark ? '#fb923c' : '#ea580c',
+      text: isDark ? '#f1f5f9' : '#0f172a',
+      muted: isDark ? '#94a3b8' : '#64748b',
+      pillBg: isDark ? 'rgba(17, 24, 39, 0.92)' : 'rgba(255, 255, 255, 0.94)'
+    };
+  }
+
+  function chargeColor(q, colors) {
+    if (q > 0.02) return colors.pos;
+    if (q < -0.02) return colors.neg;
+    return colors.zero;
+  }
+
+  function acuteAngleWithHorizontalDeg(vx, vy) {
+    const hComp = Math.abs(vx);
+    const vComp = Math.abs(vy);
+    if (hComp < 1e-9 && vComp < 1e-9) return 0;
+    return Math.atan2(vComp, hComp) * 180 / Math.PI;
+  }
+
+  function describeSense(vx, vy) {
+    const h = vx > 1e-4 ? "sentido hacia +x (derecha)" : (vx < -1e-4 ? "sentido hacia −x (izquierda)" : "componente horizontal nula");
+    const v = vy > 1e-4 ? "sentido hacia +y (arriba)" : (vy < -1e-4 ? "sentido hacia −y (abajo)" : "componente vertical nula");
+    if (Math.abs(vx) <= 1e-4 && Math.abs(vy) <= 1e-4) return "vector nulo";
+    if (Math.abs(vy) <= 1e-4) return h;
+    if (Math.abs(vx) <= 1e-4) return v;
+    return `${h} y ${v}`;
+  }
+
+  // ==========================================================================
+  // MOTOR ELECTROSTÁTICO E INTEGRACIÓN DE LÍNEAS DE CAMPO (RK2 CON FLUJO CONSERVADO)
+  // ==========================================================================
+  function computeFieldAt(charges, x, y) {
+    let Ex = 0;
+    let Ey = 0;
+    const contributions = [];
+    for (let i = 0; i < charges.length; i++) {
+      const c = charges[i];
+      const dx = x - c.x;
+      const dy = y - c.y;
+      const r2 = dx * dx + dy * dy;
+      const r = Math.sqrt(r2);
+      if (r < 0.12) {
+        contributions.push({ index: i + 1, q: c.q, r, mag: 0, ex: 0, ey: 0, horizAngDeg: 0 });
+        continue;
+      }
+      const qCoulomb = c.q * 1e-6;
+      const mag = (K_COULOMB * Math.abs(qCoulomb)) / r2;
+      const dirSign = c.q >= 0 ? 1 : -1;
+      const ux = (dx / r) * dirSign;
+      const uy = (dy / r) * dirSign;
+      const ex = mag * ux;
+      const ey = mag * uy;
+      const horizAngDeg = acuteAngleWithHorizontalDeg(ex, ey);
+      Ex += ex;
+      Ey += ey;
+      contributions.push({ index: i + 1, q: c.q, r, mag, ex, ey, horizAngDeg });
+    }
+    const magNet = Math.sqrt(Ex * Ex + Ey * Ey);
+    return { Ex, Ey, mag: magNet, contributions };
+  }
+
+  function drawGridAndAxes(ctx, w, h, colors, showGrid) {
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const step = 50;
+
+    if (showGrid) {
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = colors.gridMinor;
+      ctx.beginPath();
+      for (let x = cx % step; x < w; x += step) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+      }
+      for (let y = cy % step; y < h; y += step) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = colors.gridAxis;
+      ctx.beginPath();
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, h);
+      ctx.stroke();
+
+      ctx.fillStyle = colors.muted;
+      ctx.font = '600 12px Inter, sans-serif';
+      ctx.fillText('x', w - 16, cy - 8);
+      ctx.fillText('y', cx + 8, 16);
+    }
+  }
+
+  function traceSingleFieldLine(activeCharges, seedCharge, startAngle, direction) {
+    const rStart = 0.19;
+    const stepMeters = 0.035;
+    const maxSteps = 1200;
+    const domainLimit = 14.0;
+
+    let x = seedCharge.x + rStart * Math.cos(startAngle);
+    let y = seedCharge.y + rStart * Math.sin(startAngle);
+    const pts = [{ x, y }];
+    let hitCharge = null;
+    let hitAngle = 0;
+
+    for (let s = 0; s < maxSteps; s++) {
+      const f1 = computeFieldAt(activeCharges, x, y);
+      if (f1.mag < 1e-4) break;
+      const ux1 = (f1.Ex / f1.mag) * direction;
+      const uy1 = (f1.Ey / f1.mag) * direction;
+
+      const xm = x + 0.5 * stepMeters * ux1;
+      const ym = y + 0.5 * stepMeters * uy1;
+      const f2 = computeFieldAt(activeCharges, xm, ym);
+      if (f2.mag < 1e-4) break;
+      const ux2 = (f2.Ex / f2.mag) * direction;
+      const uy2 = (f2.Ey / f2.mag) * direction;
+
+      x += stepMeters * ux2;
+      y += stepMeters * uy2;
+      pts.push({ x, y });
+
+      let terminated = false;
+      for (let j = 0; j < activeCharges.length; j++) {
+        const other = activeCharges[j];
+        if (other === seedCharge) continue;
+        const dist = Math.hypot(x - other.x, y - other.y);
+        if (dist < 0.185) {
+          terminated = true;
+          hitCharge = other;
+          hitAngle = Math.atan2(y - other.y, x - other.x);
+          break;
+        }
+      }
+      if (terminated) break;
+
+      if (Math.abs(x) > domainLimit || Math.abs(y) > domainLimit) break;
+    }
+
+    return { pts, direction, hitCharge, hitAngle };
+  }
+
+  function drawFieldLines(ctx, w, h, charges, colors) {
+    const activeCharges = charges.filter(c => Math.abs(c.q) > 0.05);
+    if (activeCharges.length === 0) return;
+
+    const cx = w / 2;
+    const cy = h / 2;
+
+    const posCharges = activeCharges.filter(c => c.q > 0);
+    const negCharges = activeCharges.filter(c => c.q < 0);
+
+    const negOccupiedSlots = new Map();
+    negCharges.forEach(nc => {
+      const nCount = linesCountForQ(nc.q);
+      negOccupiedSlots.set(nc, new Array(nCount).fill(false));
+    });
+
+    const allTrajectories = [];
+
+    posCharges.forEach(pc => {
+      const count = linesCountForQ(pc.q);
+      for (let k = 0; k < count; k++) {
+        const angle = (2 * Math.PI * k) / count;
+        const traj = traceSingleFieldLine(activeCharges, pc, angle, 1);
+        allTrajectories.push(traj);
+
+        if (traj.hitCharge && negOccupiedSlots.has(traj.hitCharge)) {
+          const slots = negOccupiedSlots.get(traj.hitCharge);
+          const nNeg = slots.length;
+          let normAng = traj.hitAngle % (2 * Math.PI);
+          if (normAng < 0) normAng += 2 * Math.PI;
+          const idx = Math.round((normAng / (2 * Math.PI)) * nNeg) % nNeg;
+          slots[idx] = true;
+        }
+      }
+    });
+
+    negCharges.forEach(nc => {
+      const count = linesCountForQ(nc.q);
+      const slots = negOccupiedSlots.get(nc);
+      for (let k = 0; k < count; k++) {
+        if (slots[k]) continue;
+        const angle = (2 * Math.PI * k) / count;
+        const traj = traceSingleFieldLine(activeCharges, nc, angle, -1);
+        allTrajectories.push(traj);
+      }
+    });
+
+    ctx.save();
+    ctx.strokeStyle = colors.fieldLine;
+    ctx.fillStyle = colors.fieldLine;
+    ctx.lineWidth = 1.9;
+    ctx.globalAlpha = colors.isDark ? 0.85 : 0.88;
+
+    allTrajectories.forEach(traj => {
+      const pts = traj.pts;
+      if (pts.length < 3) return;
+
+      ctx.beginPath();
+      ctx.moveTo(cx + pts[0].x * PIXELS_PER_METER, cy - pts[0].y * PIXELS_PER_METER);
+      for (let i = 1; i < pts.length; i++) {
+        ctx.lineTo(cx + pts[i].x * PIXELS_PER_METER, cy - pts[i].y * PIXELS_PER_METER);
+      }
+      ctx.stroke();
+
+      const visibleIndices = [];
+      for (let i = 3; i < pts.length - 1; i++) {
+        const sx = cx + pts[i].x * PIXELS_PER_METER;
+        const sy = cy - pts[i].y * PIXELS_PER_METER;
+        if (sx >= 24 && sx <= w - 24 && sy >= 24 && sy <= h - 24) {
+          visibleIndices.push(i);
+        }
+      }
+
+      if (visibleIndices.length > 0) {
+        const chosenIdx = visibleIndices[Math.floor(visibleIndices.length * 0.45)];
+        const pA = pts[chosenIdx];
+        const pB = pts[chosenIdx + 1];
+        const sxA = cx + pA.x * PIXELS_PER_METER;
+        const syA = cy - pA.y * PIXELS_PER_METER;
+        const sxB = cx + pB.x * PIXELS_PER_METER;
+        const syB = cy - pB.y * PIXELS_PER_METER;
+        const ang = traj.direction === 1
+          ? Math.atan2(syB - syA, sxB - sxA)
+          : Math.atan2(syA - syB, sxA - sxB);
+
+        drawArrowHeadOnly(ctx, sxB, syB, ang, 8.0);
+      }
+    });
+
+    ctx.restore();
+  }
+
+  function drawArrowHeadOnly(ctx, tipX, tipY, angle, size) {
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(tipX - size * Math.cos(angle - Math.PI / 6), tipY - size * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(tipX - size * Math.cos(angle + Math.PI / 6), tipY - size * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawVectorArrow(ctx, x0, y0, dxPx, dyPx, color, labelBase, labelSub, labelOffsetX, labelOffsetY, pillBg) {
+    const len = Math.hypot(dxPx, dyPx);
+    if (len < 6) return;
+    const x1 = x0 + dxPx;
+    const y1 = y0 + dyPx;
+    const angle = Math.atan2(dyPx, dxPx);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.6;
+
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+
+    drawArrowHeadOnly(ctx, x1, y1, angle, 10.5);
+
+    if (labelBase) {
+      const lx = x1 + (labelOffsetX || 0);
+      const ly = y1 + (labelOffsetY || 0);
+      drawVectorSymbol(ctx, lx, ly, labelBase, labelSub, color, pillBg);
+    }
+    ctx.restore();
+  }
+
+  function drawVectorSymbol(ctx, x, y, baseChar, subText, color, pillBg) {
+    ctx.save();
+    ctx.font = 'italic 700 14px Inter, sans-serif';
+    const baseW = ctx.measureText(baseChar).width;
+    ctx.font = '700 10px Inter, sans-serif';
+    const subW = subText ? ctx.measureText(subText).width : 0;
+    const totalW = baseW + subW + 8;
+    const totalH = 22;
+
+    if (pillBg) {
+      ctx.fillStyle = pillBg;
+      ctx.beginPath();
+      ctx.roundRect(x - 4, y - 15, totalW, totalH, 4);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.font = 'italic 700 14px Inter, sans-serif';
+    ctx.fillText(baseChar, x, y);
+
+    if (subText) {
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.fillText(subText, x + baseW + 1, y + 4);
+    }
+
+    const ay = y - 13;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x, ay);
+    ctx.lineTo(x + baseW + 2, ay);
+    ctx.moveTo(x + baseW - 1.5, ay - 2.5);
+    ctx.lineTo(x + baseW + 2, ay);
+    ctx.lineTo(x + baseW - 1.5, ay + 2.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHorizontalAngleArc(ctx, cx, cy, sx, sy, angDeg, radius, color, labelText) {
+    if (angDeg <= 1) return;
+    const rad = angDeg * Math.PI / 180;
+    const startA = sx > 0 ? 0 : Math.PI;
+    const endA = sx > 0
+      ? (sy >= 0 ? -rad : rad)
+      : (sy >= 0 ? Math.PI + rad : Math.PI - rad);
+    const anticlockwise = (sx > 0 && sy >= 0) || (sx < 0 && sy < 0);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, startA, endA, anticlockwise);
+    ctx.stroke();
+
+    if (labelText) {
+      ctx.fillStyle = color;
+      ctx.font = 'italic 700 12px Inter, sans-serif';
+      const midA = anticlockwise
+        ? (startA - rad / 2)
+        : (startA + rad / 2);
+      const tx = cx + (radius + 14) * Math.cos(midA) - 6;
+      const ty = cy + (radius + 14) * Math.sin(midA) + 4;
+      ctx.fillText(labelText, tx, ty);
+    }
+    ctx.restore();
+  }
+
+  function drawChargeNode(ctx, cx, cy, charge, index, colors) {
+    const px = cx + charge.x * PIXELS_PER_METER;
+    const py = cy - charge.y * PIXELS_PER_METER;
+    const isPos = charge.q > 0.02;
+    const isNeg = charge.q < -0.02;
+    const mainColor = chargeColor(charge.q, colors);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(px, py, 21, 0, 2 * Math.PI);
+    ctx.fillStyle = isPos ? 'rgba(225, 29, 72, 0.14)' : (isNeg ? 'rgba(37, 99, 235, 0.14)' : 'rgba(148,163,184,0.14)');
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(px, py, 14, 0, 2 * Math.PI);
+    ctx.fillStyle = mainColor;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 16px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(isPos ? '+' : (isNeg ? '−' : '0'), px, py + 0.5);
+
+    ctx.fillStyle = colors.text;
+    ctx.font = 'italic 700 13px Inter, sans-serif';
+    ctx.fillText('q', px - 3, py - 24);
+    ctx.font = '700 9.5px Inter, sans-serif';
+    ctx.fillText(String(index), px + 4, py - 21);
+    ctx.restore();
+  }
+
+  function drawSensorPoint(ctx, cx, cy, pt, colors) {
+    const px = cx + pt.x * PIXELS_PER_METER;
+    const py = cy - pt.y * PIXELS_PER_METER;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, 2 * Math.PI);
+    ctx.fillStyle = colors.net;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = colors.bg;
+    ctx.stroke();
+
+    ctx.fillStyle = colors.text;
+    ctx.font = 'italic 700 13px Inter, sans-serif';
+    ctx.fillText('P', px - 15, py - 11);
+    ctx.restore();
+  }
+
+  // ==========================================================================
+  // ESTADO Y LÓGICA DE PESTAÑA 1
+  // ==========================================================================
+  const sim1 = {
+    charges: [{ x: 0.0, y: 0.0, q: 1.0 }],
+    p: { x: 1.5, y: 0.0 },
+    showLines: true,
+    showGrid: true
+  };
+
+  const canvas1 = document.getElementById('canvas1');
+  const ctx1 = canvas1.getContext('2d');
+
+  function renderTab1() {
+    const w = canvas1.width;
+    const h = canvas1.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const colors = getThemeColors();
+
+    drawGridAndAxes(ctx1, w, h, colors, sim1.showGrid);
+
+    if (sim1.showLines) {
+      drawFieldLines(ctx1, w, h, sim1.charges, colors);
+    }
+
+    const q1 = sim1.charges[0];
+    const q1px = cx + q1.x * PIXELS_PER_METER;
+    const q1py = cy - q1.y * PIXELS_PER_METER;
+    const ppx = cx + sim1.p.x * PIXELS_PER_METER;
+    const ppy = cy - sim1.p.y * PIXELS_PER_METER;
+
+    ctx1.save();
+    ctx1.setLineDash([4, 4]);
+    ctx1.strokeStyle = colors.muted;
+    ctx1.lineWidth = 1.4;
+    ctx1.beginPath();
+    ctx1.moveTo(q1px, q1py);
+    ctx1.lineTo(ppx, ppy);
+    ctx1.stroke();
+    ctx1.restore();
+
+    const field = computeFieldAt(sim1.charges, sim1.p.x, sim1.p.y);
+    if (field.mag > 1) {
+      const scaleLen = Math.min(115, Math.max(32, 32 * Math.log10(field.mag / 100 + 1)));
+      const vx = (field.Ex / field.mag) * scaleLen;
+      const vy = -(field.Ey / field.mag) * scaleLen;
+      const perpX = (-vy / scaleLen) * 18;
+      const perpY = (vx / scaleLen) * 18;
+      const tipOffX = (vx / scaleLen) * 10 + perpX;
+      const tipOffY = (vy / scaleLen) * 10 + perpY;
+      drawVectorArrow(ctx1, ppx, ppy, vx, vy, colors.net, 'E', '', tipOffX, tipOffY, colors.pillBg);
+    }
+
+    sim1.charges.forEach((c, idx) => drawChargeNode(ctx1, cx, cy, c, idx + 1, colors));
+    drawSensorPoint(ctx1, cx, cy, sim1.p, colors);
+
+    const rDist = Math.hypot(sim1.p.x - q1.x, sim1.p.y - q1.y);
+    document.getElementById('telR1').textContent = fmtMetersWord(rDist, 2);
+    document.getElementById('telEMag1').textContent = fmtSci(field.mag, 2) + " N/C";
+    document.getElementById('telEx1').textContent = formatSignedSci(field.Ex);
+    document.getElementById('telEy1').textContent = formatSignedSci(field.Ey);
+  }
+
+  function attachCanvasDrag(canvas, getObjects, onUpdate) {
+    function getCoords(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const px = (clientX - rect.left) * scaleX;
+      const py = (clientY - rect.top) * scaleY;
+      const mx = (px - canvas.width / 2) / PIXELS_PER_METER;
+      const my = (canvas.height / 2 - py) / PIXELS_PER_METER;
+      return { mx, my };
+    }
+
+    let activeObj = null;
+
+    function startDrag(evt) {
+      const { mx, my } = getCoords(evt);
+      const objs = getObjects();
+      let best = null;
+      let minD = 0.34;
+      for (const item of objs) {
+        const d = Math.hypot(mx - item.ref.x, my - item.ref.y);
+        if (d < minD) {
+          minD = d;
+          best = item;
+        }
+      }
+      if (best) {
+        activeObj = best;
+        evt.preventDefault();
+      }
+    }
+
+    function moveDrag(evt) {
+      if (!activeObj) return;
+      evt.preventDefault();
+      const { mx, my } = getCoords(evt);
+      const clampedX = Math.max(-3.5, Math.min(3.5, Math.round(mx * 20) / 20));
+      const clampedY = activeObj.lockY ? 0 : Math.max(-2.1, Math.min(2.1, Math.round(my * 20) / 20));
+      activeObj.ref.x = clampedX;
+      activeObj.ref.y = clampedY;
+      onUpdate();
+    }
+
+    function endDrag() {
+      activeObj = null;
+    }
+
+    canvas.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    canvas.addEventListener('touchstart', startDrag, { passive: false });
+    window.addEventListener('touchmove', moveDrag, { passive: false });
+    window.addEventListener('touchend', endDrag);
+  }
+
+  attachCanvasDrag(
+    canvas1,
+    () => [
+      { ref: sim1.p, lockY: false },
+      ...sim1.charges.map(c => ({ ref: c, lockY: false }))
+    ],
+    () => {
+      document.getElementById('inpPx1').value = sim1.p.x.toFixed(1);
+      document.getElementById('inpPy1').value = sim1.p.y.toFixed(1);
+      renderTab1();
+    }
+  );
+
+  // ==========================================================================
+  // ESTADO Y LÓGICA DE PESTAÑA 2
+  // ==========================================================================
+  const sim2 = {
+    charges: [
+      { x: -1.5, y: 0.0, q: 4.0 },
+      { x: 1.5, y: 0.0, q: -2.0 }
+    ],
+    p: { x: 0.0, y: 0.0 },
+    separateLanes: true,
+    free2D: false,
+    showGeomSum: true,
+    showLines: false
+  };
+
+  const canvas2 = document.getElementById('canvas2');
+  const ctx2 = canvas2.getContext('2d');
+
+  function rebuildChargesUI2() {
+    const container = document.getElementById('chargesList2');
+    container.innerHTML = '';
+    const colors = getThemeColors();
+
+    sim2.charges.forEach((c, idx) => {
+      const box = document.createElement('div');
+      box.className = 'charge-item-box';
+      const colorDot = chargeColor(c.q, colors);
+      const signStr = c.q > 0 ? '+' : (c.q < 0 ? '−' : '');
+      const valStr = signStr + fmtComma(Math.abs(c.q), 1) + ' μC';
+
+      box.innerHTML = `
+        <div class="charge-item-header">
+          <span><span class="dot-swatch" style="background:${colorDot}; margin-right:6px;"></span>Carga <em>q</em><sub>${idx + 1}</sub> (${fmtComma(c.x, 2)} m ; ${fmtComma(c.y, 2)} m)</span>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <span class="control-val" id="qVal2_${idx}">${valStr}</span>
+            ${sim2.charges.length > 2 ? `<button type="button" class="btn-del-q" data-del="${idx}">Quitar</button>` : ''}
+          </div>
+        </div>
+        <input type="range" data-qidx="${idx}" min="-8" max="8" step="0.5" value="${c.q}">
+      `;
+      container.appendChild(box);
+    });
+
+    container.querySelectorAll('input[type="range"]').forEach(rng => {
+      rng.addEventListener('input', e => {
+        const i = Number(e.target.getAttribute('data-qidx'));
+        sim2.charges[i].q = parseFloat(e.target.value);
+        const s = sim2.charges[i].q > 0 ? '+' : (sim2.charges[i].q < 0 ? '−' : '');
+        document.getElementById(`qVal2_${i}`).textContent = s + fmtComma(Math.abs(sim2.charges[i].q), 1) + ' μC';
+        rebuildChargesUI2();
+        renderTab2();
+      });
+    });
+
+    container.querySelectorAll('button[data-del]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const i = Number(e.target.getAttribute('data-del'));
+        sim2.charges.splice(i, 1);
+        rebuildChargesUI2();
+        renderTab2();
+      });
+    });
+  }
+
+  function renderTab2() {
+    const w = canvas2.width;
+    const h = canvas2.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const colors = getThemeColors();
+
+    drawGridAndAxes(ctx2, w, h, colors, true);
+
+    if (sim2.showLines) {
+      drawFieldLines(ctx2, w, h, sim2.charges, colors);
+    }
+
+    const ppx = cx + sim2.p.x * PIXELS_PER_METER;
+    const ppy = cy - sim2.p.y * PIXELS_PER_METER;
+
+    sim2.charges.forEach(c => {
+      const qpx = cx + c.x * PIXELS_PER_METER;
+      const qpy = cy - c.y * PIXELS_PER_METER;
+      ctx2.save();
+      ctx2.setLineDash([4, 4]);
+      ctx2.strokeStyle = chargeColor(c.q, colors);
+      ctx2.globalAlpha = 0.45;
+      ctx2.lineWidth = 1.25;
+      ctx2.beginPath();
+      ctx2.moveTo(qpx, qpy);
+      ctx2.lineTo(ppx, ppy);
+      ctx2.stroke();
+      ctx2.restore();
+    });
+
+    const field = computeFieldAt(sim2.charges, sim2.p.x, sim2.p.y);
+    const isGeomCollinear = sim2.charges.every(c => Math.abs(c.y - sim2.p.y) < 0.03);
+    const maxMag = Math.max(field.mag, ...field.contributions.map(c => c.mag), 1);
+    const unitScalePx = Math.min(115, Math.max(32, 32 * Math.log10(maxMag / 100 + 1))) / maxMag;
+
+    if (sim2.showGeomSum && !isGeomCollinear && field.contributions.length >= 2) {
+      const cA = field.contributions[0];
+      const cB = field.contributions[1];
+      if (cA.mag > 1 && cB.mag > 1) {
+        const ax = cA.ex * unitScalePx;
+        const ay = -cA.ey * unitScalePx;
+        const bx = cB.ex * unitScalePx;
+        const by = -cB.ey * unitScalePx;
+
+        ctx2.save();
+        ctx2.setLineDash([5, 5]);
+        ctx2.lineWidth = 1.7;
+        ctx2.strokeStyle = chargeColor(cB.q, colors);
+        ctx2.beginPath();
+        ctx2.moveTo(ppx + ax, ppy + ay);
+        ctx2.lineTo(ppx + ax + bx, ppy + ay + by);
+        ctx2.stroke();
+
+        ctx2.strokeStyle = chargeColor(cA.q, colors);
+        ctx2.beginPath();
+        ctx2.moveTo(ppx + bx, ppy + by);
+        ctx2.lineTo(ppx + ax + bx, ppy + ay + by);
+        ctx2.stroke();
+        ctx2.restore();
+      }
+    }
+
+    field.contributions.forEach((contrib, idx) => {
+      if (contrib.mag < 1) return;
+      const col = chargeColor(contrib.q, colors);
+      const vx = contrib.ex * unitScalePx;
+      const vy = -contrib.ey * unitScalePx;
+      const len = Math.hypot(vx, vy);
+      if (len < 6) return;
+
+      if (isGeomCollinear && sim2.separateLanes) {
+        const laneY = -(idx + 1) * 24;
+        const dirSign = vx >= 0 ? 1 : -1;
+        drawVectorArrow(ctx2, ppx, ppy + laneY, vx, 0, col, 'E', String(idx + 1), dirSign * 10, -4, colors.pillBg);
+      } else if (isGeomCollinear && !sim2.separateLanes) {
+        const dirSign = vx >= 0 ? 1 : -1;
+        const yLabelOff = -(idx + 1) * 22;
+        drawVectorArrow(ctx2, ppx, ppy, vx, 0, col, 'E', String(idx + 1), dirSign * 8 + idx * 14, yLabelOff, colors.pillBg);
+      } else {
+        const ux = vx / len;
+        const uy = vy / len;
+        const perpSign = (idx % 2 === 0) ? -1 : 1;
+        const offX = ux * 14 + (-uy) * 18 * perpSign;
+        const offY = uy * 14 + (ux) * 18 * perpSign;
+        drawVectorArrow(ctx2, ppx, ppy, vx, vy, col, 'E', String(idx + 1), offX, offY, colors.pillBg);
+      }
+    });
+
+    if (field.mag > 1) {
+      const vnx = field.Ex * unitScalePx;
+      const vny = -field.Ey * unitScalePx;
+      const lenNet = Math.hypot(vnx, vny);
+      if (lenNet >= 6) {
+        if (isGeomCollinear && sim2.separateLanes) {
+          const dirSign = vnx >= 0 ? 1 : -1;
+          drawVectorArrow(ctx2, ppx, ppy + 26, vnx, 0, colors.net, 'E', '', dirSign * 10, 14, colors.pillBg);
+        } else if (isGeomCollinear && !sim2.separateLanes) {
+          const dirSign = vnx >= 0 ? 1 : -1;
+          drawVectorArrow(ctx2, ppx, ppy, vnx, 0, colors.net, 'E', '', dirSign * 10, 26, colors.pillBg);
+        } else {
+          const ux = vnx / lenNet;
+          const uy = vny / lenNet;
+          drawVectorArrow(ctx2, ppx, ppy, vnx, vny, colors.net, 'E', '', ux * 14 - uy * 14, uy * 14 + ux * 14, colors.pillBg);
+        }
+      }
+    }
+
+    sim2.charges.forEach((c, idx) => drawChargeNode(ctx2, cx, cy, c, idx + 1, colors));
+    drawSensorPoint(ctx2, cx, cy, sim2.p, colors);
+
+    const horizAng = acuteAngleWithHorizontalDeg(field.Ex, field.Ey);
+
+    document.getElementById('telNetMag2').textContent = fmtSci(field.mag, 2) + " N/C";
+    document.getElementById('telNetAng2').textContent = fmtComma(horizAng, 1) + "°";
+    document.getElementById('telNetEx2').textContent = formatSignedSci(field.Ex);
+    document.getElementById('telNetEy2').textContent = formatSignedSci(field.Ey);
+
+    const indHtml = field.contributions.map(c => {
+      return `<span class="mod">E</span><sub>${c.index}</sub> = ${fmtSci(c.mag, 2)} N/C (<em>E<sub>${c.index}x</sub></em> = ${formatSignedSci(c.ex)}, <em>E<sub>${c.index}y</sub></em> = ${formatSignedSci(c.ey)})`;
+    }).join('<br>');
+    document.getElementById('telIndividualList2').innerHTML = indHtml;
+
+    updateScaffolding2(field, isGeomCollinear, horizAng);
+  }
+
+  function updateScaffolding2(field, isGeomCollinear, horizAng) {
+    const nb = document.getElementById('notebookSteps2');
+    const calc = document.getElementById('calculatorSteps2');
+
+    if (field.contributions.length < 2) return;
+
+    let step1Html = `<div class="proc-block"><div class="proc-step-title">1. Módulo de cada campo (<em>E<sub>i</sub></em> = <em>k</em> · |<em>q<sub>i</sub></em>| / <em>r<sub>i</sub></em>²):</div>`;
+    field.contributions.forEach(c => {
+      step1Html += `<span class="mod">E</span><sub>${c.index}</sub> = (9,0×10⁹ · ${fmtComma(Math.abs(c.q), 1)}×10⁻⁶) / (${fmtComma(c.r, 2)})² = <strong>${fmtSci(c.mag, 2)} N/C</strong><br>`;
+    });
+    step1Html += `</div>`;
+
+    let step2Html = `<div class="proc-block"><div class="proc-step-title">2. Componentes <em>E<sub>ix</sub></em> y <em>E<sub>iy</sub></em> de cada vector:</div>`;
+    if (isGeomCollinear) {
+      step2Html += `<em>Como las cargas y P están sobre una recta horizontal (y = 0):</em><br>`;
+      field.contributions.forEach(c => {
+        const senseTxt = c.ex > 0 ? "sentido hacia +x (signo +)" : (c.ex < 0 ? "sentido hacia −x (signo −)" : "nulo");
+        step2Html += `• <span class="vec">E</span><sub>${c.index}</sub> ${senseTxt}: <em>E<sub>${c.index}x</sub></em> = <strong>${formatSignedSci(c.ex)}</strong> ; <em>E<sub>${c.index}y</sub></em> = 0,00 N/C<br>`;
+      });
+    } else {
+      field.contributions.forEach(c => {
+        const angTxt = fmtComma(c.horizAngDeg, 1) + "°";
+        step2Html += `• <span class="vec">E</span><sub>${c.index}</sub> con ángulo <em>α<sub>${c.index}</sub></em> = ${angTxt} respecto a la horizontal:<br>`;
+        step2Html += `&nbsp;&nbsp;<em>E<sub>${c.index}x</sub></em> = ${formatSignedSci(c.ex)} ; <em>E<sub>${c.index}y</sub></em> = ${formatSignedSci(c.ey)}<br>`;
+      });
+    }
+    step2Html += `</div>`;
+
+    const sumExExpr = field.contributions.map(c => `(${formatSignedSci(c.ex).replace(' N/C', '')})`).join(' + ');
+    const sumEyExpr = field.contributions.map(c => `(${formatSignedSci(c.ey).replace(' N/C', '')})`).join(' + ');
+    let step3Html = `<div class="proc-block"><div class="proc-step-title">3. Suma algebraica de componentes:</div>`;
+    step3Html += `<em>E<sub>x</sub></em> = ${sumExExpr} = <strong>${formatSignedSci(field.Ex)}</strong><br>`;
+    step3Html += `<em>E<sub>y</sub></em> = ${sumEyExpr} = <strong>${formatSignedSci(field.Ey)}</strong>`;
+    step3Html += `</div>`;
+
+    let step4Html = `<div class="proc-block"><div class="proc-step-title">4. Módulo <span class="mod">E</span>, inclinación y sentido (planteo en el cuaderno):</div>`;
+    if (isGeomCollinear) {
+      const sense = field.Ex > 1 ? "sentido hacia +x (derecha)" : (field.Ex < -1 ? "sentido hacia −x (izquierda)" : "campo nulo");
+      step4Html += `<span class="mod">E</span> = |<em>E<sub>x</sub></em>| = <strong>${fmtSci(field.mag, 2)} N/C</strong> (${sense}) · ángulo con la horizontal: <strong>0,0°</strong>`;
+    } else {
+      step4Html += `<span class="mod">E</span> = ${htmlSqrtSumSquares('E_x', 'E_y')} = <strong>${fmtSci(field.mag, 2)} N/C</strong><br>`;
+      step4Html += `<em>En el cuaderno:</em> arctg(<em>α</em>) = |<em>E<sub>y</sub></em>| / |<em>E<sub>x</sub></em>| → ángulo con la horizontal: <strong>${fmtComma(horizAng, 1)}°</strong> (${describeSense(field.Ex, field.Ey)})`;
+    }
+    step4Html += `</div>`;
+
+    nb.innerHTML = step1Html + step2Html + step3Html + step4Html;
+
+    calc.innerHTML = `
+      <div class="proc-block">
+        <div class="proc-step-title">1. Módulo <span class="mod">E<sub>i</sub></span> para cada carga <em>i</em> (1, 2, …):</div>
+        <span class="calc-keys">9 EXP 9 × |q_i| EXP (-) 6 ÷ ( r_i x² ) =</span>
+      </div>
+      <div class="proc-block">
+        <div class="proc-step-title">2. Componentes <em>E<sub>ix</sub></em> y <em>E<sub>iy</sub></em> (modo DEG activo):</div>
+        Con ángulo <em>α<sub>i</sub></em> respecto a la horizontal:<br>
+        <strong>Eje <em>x</em>:</strong> <span class="calc-keys">E_i × cos ( α_i ) =</span> &nbsp;|&nbsp;
+        <strong>Eje <em>y</em>:</strong> <span class="calc-keys">E_i × sin ( α_i ) =</span><br>
+        <span style="font-size:0.78rem;">Asigná el signo (+ o −) a <em>E<sub>ix</sub></em> y <em>E<sub>iy</sub></em> según el sentido de la flecha en el dibujo.</span>
+      </div>
+      <div class="proc-block">
+        <div class="proc-step-title">3. Ángulo con la horizontal (en la calculadora):</div>
+        En el cuaderno planteás <strong>arctg(α) = |E_y| / |E_x|</strong>; en la calculadora presionás:<br>
+        <span class="calc-keys">SHIFT (o INV) → tan → ( → |E_y| ÷ |E_x| → ) → =</span>
+      </div>
+    `;
+  }
+
+  attachCanvasDrag(
+    canvas2,
+    () => [
+      { ref: sim2.p, lockY: !sim2.free2D },
+      ...sim2.charges.map(c => ({ ref: c, lockY: !sim2.free2D }))
+    ],
+    () => {
+      document.getElementById('inpPx2').value = sim2.p.x.toFixed(1);
+      document.getElementById('inpPy2').value = sim2.p.y.toFixed(1);
+      rebuildChargesUI2();
+      renderTab2();
+    }
+  );
+
+  // ==========================================================================
+  // PESTAÑA 4: MATEMÁTICAS (DESCOMPOSICIÓN DE UN VECTOR Y SUMA DE VECTORES)
+  // ==========================================================================
+  const mathState = {
+    mag: 100,
+    angDeg: 35,
+    sx: 1,
+    sy: 1,
+    Amag: 100,
+    Aang: 30,
+    Asx: 1,
+    Asy: 1,
+    Bmag: 80,
+    Bang: 60,
+    Bsx: -1,
+    Bsy: 1
+  };
+
+  const canvasMathDecomp = document.getElementById('canvasMathDecomp');
+  const ctxMathDecomp = canvasMathDecomp.getContext('2d');
+  const canvasMathSum = document.getElementById('canvasMathSum');
+  const ctxMathSum = canvasMathSum.getContext('2d');
+
+  function renderMathTab() {
+    const colors = getThemeColors();
+
+    // --- Izquierda: Descomposición de un vector respecto a la horizontal ---
+    const w1 = canvasMathDecomp.width;
+    const h1 = canvasMathDecomp.height;
+    const cx1 = w1 / 2;
+    const cy1 = h1 / 2;
+    drawGridAndAxes(ctxMathDecomp, w1, h1, colors, true);
+
+    const rad = mathState.angDeg * Math.PI / 180;
+    const lenPx = (mathState.mag / 200) * 160;
+    const vxPx = mathState.sx * lenPx * Math.cos(rad);
+    const vyPx = -mathState.sy * lenPx * Math.sin(rad);
+
+    drawHorizontalAngleArc(ctxMathDecomp, cx1, cy1, mathState.sx, mathState.sy, mathState.angDeg, 36, colors.net, 'α');
+
+    ctxMathDecomp.save();
+    ctxMathDecomp.setLineDash([4, 4]);
+    ctxMathDecomp.strokeStyle = colors.muted;
+    ctxMathDecomp.lineWidth = 1.4;
+    ctxMathDecomp.beginPath();
+    ctxMathDecomp.moveTo(cx1 + vxPx, cy1);
+    ctxMathDecomp.lineTo(cx1 + vxPx, cy1 + vyPx);
+    ctxMathDecomp.moveTo(cx1, cy1 + vyPx);
+    ctxMathDecomp.lineTo(cx1 + vxPx, cy1 + vyPx);
+    ctxMathDecomp.stroke();
+    ctxMathDecomp.restore();
+
+    drawVectorArrow(ctxMathDecomp, cx1, cy1, vxPx, 0, colors.pos, 'V', 'x', mathState.sx * 6, mathState.sy >= 0 ? 16 : -8, colors.pillBg);
+    drawVectorArrow(ctxMathDecomp, cx1, cy1, 0, vyPx, colors.neg, 'V', 'y', mathState.sx >= 0 ? -24 : 8, mathState.sy >= 0 ? -6 : 14, colors.pillBg);
+    drawVectorArrow(ctxMathDecomp, cx1, cy1, vxPx, vyPx, colors.net, 'V', '', mathState.sx * 10, mathState.sy >= 0 ? -10 : 16, colors.pillBg);
+
+    const VxNum = mathState.sx * mathState.mag * Math.cos(rad);
+    const VyNum = mathState.sy * mathState.mag * Math.sin(rad);
+    const signStrX = mathState.sx > 0 ? "+" : "−";
+    const signStrY = mathState.sy > 0 ? "+" : "−";
+
+    document.getElementById('mathDecompFormula').innerHTML = `
+      <strong>Planteo en el cuaderno (<em>α</em> = ${fmtComma(mathState.angDeg, 0)}° respecto a la horizontal):</strong><br>
+      - <strong>Eje <em>x</em>:</strong> <em>V<sub>x</sub></em> = ${signStrX}<span class="mod">V</span> · cos(<em>α</em>) = ${signStrX}${mathState.mag} · cos(${mathState.angDeg}°) = <strong>${fmtSignedNum(VxNum, 1)}</strong><br>
+      - <strong>Eje <em>y</em>:</strong> <em>V<sub>y</sub></em> = ${signStrY}<span class="mod">V</span> · sen(<em>α</em>) = ${signStrY}${mathState.mag} · sen(${mathState.angDeg}°) = <strong>${fmtSignedNum(VyNum, 1)}</strong><br>
+      <span style="font-size:0.78rem; color:var(--text-muted);">
+        En calculadora (modo DEG): <strong>Eje <em>x</em>:</strong> <span class="mono">${mathState.mag} × cos ( ${mathState.angDeg} ) =</span> &nbsp;|&nbsp;
+        <strong>Eje <em>y</em>:</strong> <span class="mono">${mathState.mag} × sin ( ${mathState.angDeg} ) =</span>
+      </span>
+    `;
+
+    // --- Derecha: Suma de dos vectores A y B desde módulo y ángulo con la horizontal ---
+    const w2 = canvasMathSum.width;
+    const h2 = canvasMathSum.height;
+    const cx2 = w2 / 2;
+    const cy2 = h2 / 2;
+    drawGridAndAxes(ctxMathSum, w2, h2, colors, true);
+
+    const radA = mathState.Aang * Math.PI / 180;
+    const radB = mathState.Bang * Math.PI / 180;
+
+    const Ax = mathState.Asx * mathState.Amag * Math.cos(radA);
+    const Ay = mathState.Asy * mathState.Amag * Math.sin(radA);
+    const Bx = mathState.Bsx * mathState.Bmag * Math.cos(radB);
+    const By = mathState.Bsy * mathState.Bmag * Math.sin(radB);
+
+    const Rx = Ax + Bx;
+    const Ry = Ay + By;
+    const Rmag = Math.hypot(Rx, Ry);
+    const RangHoriz = acuteAngleWithHorizontalDeg(Rx, Ry);
+
+    const maxCoord = Math.max(
+      Math.abs(Ax), Math.abs(Ay),
+      Math.abs(Bx), Math.abs(By),
+      Math.abs(Rx), Math.abs(Ry),
+      60
+    );
+    const scaleS = 140 / maxCoord;
+
+    const axPx = Ax * scaleS;
+    const ayPx = -Ay * scaleS;
+    const bxPx = Bx * scaleS;
+    const byPx = -By * scaleS;
+    const rxPx = Rx * scaleS;
+    const ryPx = -Ry * scaleS;
+
+    drawHorizontalAngleArc(ctxMathSum, cx2, cy2, mathState.Asx, mathState.Asy, mathState.Aang, 28, colors.pos, 'α₁');
+    drawHorizontalAngleArc(ctxMathSum, cx2, cy2, mathState.Bsx, mathState.Bsy, mathState.Bang, 40, colors.neg, 'α₂');
+
+    ctxMathSum.save();
+    ctxMathSum.setLineDash([5, 5]);
+    ctxMathSum.lineWidth = 1.6;
+    ctxMathSum.strokeStyle = colors.neg;
+    ctxMathSum.beginPath();
+    ctxMathSum.moveTo(cx2 + axPx, cy2 + ayPx);
+    ctxMathSum.lineTo(cx2 + rxPx, cy2 + ryPx);
+    ctxMathSum.stroke();
+
+    ctxMathSum.strokeStyle = colors.pos;
+    ctxMathSum.beginPath();
+    ctxMathSum.moveTo(cx2 + bxPx, cy2 + byPx);
+    ctxMathSum.lineTo(cx2 + rxPx, cy2 + ryPx);
+    ctxMathSum.stroke();
+    ctxMathSum.restore();
+
+    drawVectorArrow(ctxMathSum, cx2, cy2, axPx, ayPx, colors.pos, 'A', '', mathState.Asx * 10, mathState.Asy >= 0 ? -10 : 14, colors.pillBg);
+    drawVectorArrow(ctxMathSum, cx2, cy2, bxPx, byPx, colors.neg, 'B', '', mathState.Bsx * 12, mathState.Bsy >= 0 ? -10 : 14, colors.pillBg);
+    drawVectorArrow(ctxMathSum, cx2, cy2, rxPx, ryPx, colors.net, 'R', '', (Rx >= 0 ? 10 : -22), (Ry >= 0 ? -10 : 16), colors.pillBg);
+
+    document.getElementById('lblSummaryA').innerHTML = `<span class="mod">A</span> = ${mathState.Amag} · <em>α<sub>A</sub></em> = ${mathState.Aang}°`;
+    document.getElementById('lblSummaryB').innerHTML = `<span class="mod">B</span> = ${mathState.Bmag} · <em>α<sub>B</sub></em> = ${mathState.Bang}°`;
+
+    const sAx = mathState.Asx > 0 ? "+" : "−";
+    const sAy = mathState.Asy > 0 ? "+" : "−";
+    const sBx = mathState.Bsx > 0 ? "+" : "−";
+    const sBy = mathState.Bsy > 0 ? "+" : "−";
+
+    document.getElementById('mathSumFormula').innerHTML = `
+      <div class="proc-block">
+        <div class="proc-step-title">1. Planteo de componentes en ambos ejes (ángulos respecto a la horizontal):</div>
+        - <strong>Eje <em>x</em>:</strong> <em>A<sub>x</sub></em> = ${sAx}<span class="mod">A</span>·cos(${mathState.Aang}°) = <strong>${fmtSignedNum(Ax, 1)}</strong> &nbsp;|&nbsp;
+          <em>B<sub>x</sub></em> = ${sBx}<span class="mod">B</span>·cos(${mathState.Bang}°) = <strong>${fmtSignedNum(Bx, 1)}</strong><br>
+        - <strong>Eje <em>y</em>:</strong> <em>A<sub>y</sub></em> = ${sAy}<span class="mod">A</span>·sen(${mathState.Aang}°) = <strong>${fmtSignedNum(Ay, 1)}</strong> &nbsp;|&nbsp;
+          <em>B<sub>y</sub></em> = ${sBy}<span class="mod">B</span>·sen(${mathState.Bang}°) = <strong>${fmtSignedNum(By, 1)}</strong>
+      </div>
+      <div class="proc-block">
+        <div class="proc-step-title">2. Suma de componentes en cada eje:</div>
+        - <strong>Eje <em>x</em>:</strong> <em>R<sub>x</sub></em> = <em>A<sub>x</sub></em> + <em>B<sub>x</sub></em> = (${fmtSignedNum(Ax, 1)}) + (${fmtSignedNum(Bx, 1)}) = <strong>${fmtSignedNum(Rx, 1)}</strong><br>
+        - <strong>Eje <em>y</em>:</strong> <em>R<sub>y</sub></em> = <em>A<sub>y</sub></em> + <em>B<sub>y</sub></em> = (${fmtSignedNum(Ay, 1)}) + (${fmtSignedNum(By, 1)}) = <strong>${fmtSignedNum(Ry, 1)}</strong>
+      </div>
+      <div class="proc-block">
+        <div class="proc-step-title">3. Módulo <span class="mod">R</span> y ángulo respecto a la horizontal:</div>
+        <span class="mod">R</span> = ${htmlSqrtSumSquares('R_x', 'R_y')} = <strong>${fmtComma(Rmag, 1)}</strong><br>
+        <em>En el cuaderno:</em> arctg(<em>α<sub>R</sub></em>) = |<em>R<sub>y</sub></em>| / |<em>R<sub>x</sub></em>| → ángulo con la horizontal: <strong>${fmtComma(RangHoriz, 1)}°</strong> (${describeSense(Rx, Ry)})<br>
+        <span style="font-size:0.78rem; color:var(--text-muted);">En calculadora: <span class="mono">SHIFT (o INV) → tan → ( → ${fmtComma(Math.abs(Ry), 1)} ÷ ${fmtComma(Math.abs(Rx), 1)} → ) → =</span></span>
+      </div>
+    `;
+  }
+
+  // ==========================================================================
+  // EVENTOS DE CONTROLES E INTERFAZ
+  // ==========================================================================
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-tab');
+      document.getElementById(target).classList.add('active');
+      if (target === 'tab1') renderTab1();
+      if (target === 'tab2') renderTab2();
+      if (target === 'tab4') renderMathTab();
+    });
+  });
+
+  const guideModal = document.getElementById('guideModal');
+  document.getElementById('btnOpenGuide').addEventListener('click', () => guideModal.classList.add('open'));
+  document.getElementById('btnCloseGuide').addEventListener('click', () => guideModal.classList.remove('open'));
+  guideModal.addEventListener('click', e => {
+    if (e.target === guideModal) guideModal.classList.remove('open');
+  });
+
+  const btnTheme = document.getElementById('btnThemeToggle');
+  btnTheme.addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    btnTheme.textContent = isDark ? '🌙 Modo oscuro' : '☀️ Modo claro';
+    renderTab1();
+    rebuildChargesUI2();
+    renderTab2();
+    renderMathTab();
+  });
+
+  function setPresetButtonActive(activeId) {
+    ['btnPreset1Single', 'btnPreset1Dipole', 'btnPreset1Same'].forEach(id => {
+      document.getElementById(id).classList.remove('primary');
+    });
+    document.getElementById(activeId).classList.add('primary');
+  }
+
+  // Controles Pestaña 1
+  document.getElementById('btnPreset1Single').addEventListener('click', () => {
+    setPresetButtonActive('btnPreset1Single');
+    sim1.charges = [{ x: 0.0, y: 0.0, q: 1.0 }];
+    sim1.p = { x: 1.5, y: 0.0 };
+    document.getElementById('boxQ2Tab1').style.display = 'none';
+    document.getElementById('rngQ1Tab1').value = 1;
+    document.getElementById('lblQ1Tab1').textContent = formatChargeWithLines(1.0);
+    document.getElementById('inpPx1').value = '1.5';
+    document.getElementById('inpPy1').value = '0.0';
+    renderTab1();
+  });
+
+  document.getElementById('btnPreset1Dipole').addEventListener('click', () => {
+    setPresetButtonActive('btnPreset1Dipole');
+    sim1.charges = [{ x: -1.0, y: 0.0, q: 1.0 }, { x: 1.0, y: 0.0, q: -1.0 }];
+    sim1.p = { x: 0.0, y: 0.8 };
+    document.getElementById('boxQ2Tab1').style.display = 'block';
+    document.getElementById('rngQ1Tab1').value = 1;
+    document.getElementById('lblQ1Tab1').textContent = formatChargeWithLines(1.0);
+    document.getElementById('rngQ2Tab1').value = -1;
+    document.getElementById('lblQ2Tab1').textContent = formatChargeWithLines(-1.0);
+    document.getElementById('inpPx1').value = '0.0';
+    document.getElementById('inpPy1').value = '0.8';
+    renderTab1();
+  });
+
+  document.getElementById('btnPreset1Same').addEventListener('click', () => {
+    setPresetButtonActive('btnPreset1Same');
+    sim1.charges = [{ x: -1.0, y: 0.0, q: 1.0 }, { x: 1.0, y: 0.0, q: 1.0 }];
+    sim1.p = { x: 0.0, y: 0.0 };
+    document.getElementById('boxQ2Tab1').style.display = 'block';
+    document.getElementById('rngQ1Tab1').value = 1;
+    document.getElementById('lblQ1Tab1').textContent = formatChargeWithLines(1.0);
+    document.getElementById('rngQ2Tab1').value = 1;
+    document.getElementById('lblQ2Tab1').textContent = formatChargeWithLines(1.0);
+    document.getElementById('inpPx1').value = '0.0';
+    document.getElementById('inpPy1').value = '0.0';
+    renderTab1();
+  });
+
+  document.getElementById('btnReset1').addEventListener('click', () => {
+    document.getElementById('btnPreset1Single').click();
+  });
+
+  document.getElementById('chkLines1').addEventListener('change', e => {
+    sim1.showLines = e.target.checked;
+    renderTab1();
+  });
+
+  document.getElementById('chkGrid1').addEventListener('change', e => {
+    sim1.showGrid = e.target.checked;
+    renderTab1();
+  });
+
+  document.getElementById('rngQ1Tab1').addEventListener('input', e => {
+    const val = parseFloat(e.target.value);
+    sim1.charges[0].q = val;
+    document.getElementById('lblQ1Tab1').textContent = formatChargeWithLines(val);
+    renderTab1();
+  });
+
+  document.getElementById('rngQ2Tab1').addEventListener('input', e => {
+    if (sim1.charges.length < 2) return;
+    const val = parseFloat(e.target.value);
+    sim1.charges[1].q = val;
+    document.getElementById('lblQ2Tab1').textContent = formatChargeWithLines(val);
+    renderTab1();
+  });
+
+  document.getElementById('inpPx1').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v)) {
+      sim1.p.x = Math.max(-3.5, Math.min(3.5, v));
+      renderTab1();
+    }
+  });
+
+  document.getElementById('inpPy1').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v)) {
+      sim1.p.y = Math.max(-2.2, Math.min(2.2, v));
+      renderTab1();
+    }
+  });
+
+  // Controles Pestaña 2
+  document.getElementById('btnReset2').addEventListener('click', () => {
+    sim2.charges = [
+      { x: -1.5, y: 0.0, q: 4.0 },
+      { x: 1.5, y: 0.0, q: -2.0 }
+    ];
+    sim2.p = { x: 0.0, y: 0.0 };
+    sim2.free2D = false;
+    sim2.separateLanes = true;
+    sim2.showGeomSum = true;
+    document.getElementById('chkSeparateLanes').checked = true;
+    document.getElementById('chkFree2D').checked = false;
+    document.getElementById('chkGeomSum').checked = true;
+    document.getElementById('inpPx2').value = '0.0';
+    document.getElementById('inpPy2').value = '0.0';
+    document.getElementById('inpPy2').disabled = true;
+    rebuildChargesUI2();
+    renderTab2();
+  });
+
+  document.getElementById('chkSeparateLanes').addEventListener('change', e => {
+    sim2.separateLanes = e.target.checked;
+    renderTab2();
+  });
+
+  document.getElementById('chkFree2D').addEventListener('change', e => {
+    sim2.free2D = e.target.checked;
+    const inpY = document.getElementById('inpPy2');
+    inpY.disabled = !sim2.free2D;
+    if (!sim2.free2D) {
+      sim2.p.y = 0;
+      sim2.charges.forEach(c => { c.y = 0; });
+      inpY.value = '0.0';
+      rebuildChargesUI2();
+    }
+    renderTab2();
+  });
+
+  document.getElementById('chkGeomSum').addEventListener('change', e => {
+    sim2.showGeomSum = e.target.checked;
+    renderTab2();
+  });
+
+  document.getElementById('chkLines2').addEventListener('change', e => {
+    sim2.showLines = e.target.checked;
+    renderTab2();
+  });
+
+  document.getElementById('inpPx2').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v)) {
+      sim2.p.x = Math.max(-3.5, Math.min(3.5, v));
+      renderTab2();
+    }
+  });
+
+  document.getElementById('inpPy2').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v) && sim2.free2D) {
+      sim2.p.y = Math.max(-2.2, Math.min(2.2, v));
+      renderTab2();
+    }
+  });
+
+  document.getElementById('btnAddPos2').addEventListener('click', () => {
+    if (sim2.charges.length >= 4) return;
+    sim2.charges.push({ x: 0.5, y: sim2.free2D ? 1.0 : 0.0, q: 3.0 });
+    rebuildChargesUI2();
+    renderTab2();
+  });
+
+  document.getElementById('btnAddNeg2').addEventListener('click', () => {
+    if (sim2.charges.length >= 4) return;
+    sim2.charges.push({ x: -0.5, y: sim2.free2D ? -1.0 : 0.0, q: -3.0 });
+    rebuildChargesUI2();
+    renderTab2();
+  });
+
+  // Controles Pestaña 4 (Matemáticas - Izquierda)
+  document.getElementById('rngMathMag').addEventListener('input', e => {
+    mathState.mag = Number(e.target.value);
+    document.getElementById('lblMathMag').textContent = mathState.mag + ' N/C';
+    renderMathTab();
+  });
+
+  document.getElementById('rngMathAng').addEventListener('input', e => {
+    mathState.angDeg = Number(e.target.value);
+    document.getElementById('lblMathAng').textContent = fmtComma(mathState.angDeg, 1) + '°';
+    renderMathTab();
+  });
+
+  function setActiveSignBtn(btnId, sx, sy) {
+    document.querySelectorAll('#mathLeftSignBtns .btn-ctrl').forEach(b => b.classList.remove('primary'));
+    document.getElementById(btnId).classList.add('primary');
+    mathState.sx = sx;
+    mathState.sy = sy;
+    renderMathTab();
+  }
+
+  document.getElementById('btnMathSign1').addEventListener('click', () => setActiveSignBtn('btnMathSign1', 1, 1));
+  document.getElementById('btnMathSign2').addEventListener('click', () => setActiveSignBtn('btnMathSign2', -1, 1));
+  document.getElementById('btnMathSign3').addEventListener('click', () => setActiveSignBtn('btnMathSign3', -1, -1));
+  document.getElementById('btnMathSign4').addEventListener('click', () => setActiveSignBtn('btnMathSign4', 1, -1));
+
+  // Controles Pestaña 4 (Matemáticas - Derecha)
+  function syncMathRightInputs() {
+    mathState.Amag = Math.max(1, parseFloat(document.getElementById('inpAMag').value) || 100);
+    mathState.Aang = Math.max(0, Math.min(90, parseFloat(document.getElementById('inpAAng').value) || 0));
+    const [asx, asy] = document.getElementById('selASign').value.split(',').map(Number);
+    mathState.Asx = asx;
+    mathState.Asy = asy;
+
+    mathState.Bmag = Math.max(1, parseFloat(document.getElementById('inpBMag').value) || 80);
+    mathState.Bang = Math.max(0, Math.min(90, parseFloat(document.getElementById('inpBAng').value) || 0));
+    const [bsx, bsy] = document.getElementById('selBSign').value.split(',').map(Number);
+    mathState.Bsx = bsx;
+    mathState.Bsy = bsy;
+
+    renderMathTab();
+  }
+
+  ['inpAMag', 'inpAAng', 'selASign', 'inpBMag', 'inpBAng', 'selBSign'].forEach(id => {
+    document.getElementById(id).addEventListener('input', syncMathRightInputs);
+    document.getElementById(id).addEventListener('change', syncMathRightInputs);
+  });
+
+  // ==========================================================================
+  // GENERADOR DE ESQUEMAS SVG PARA LAS PREGUNTAS DE EVALUACIÓN (CV Y CT)
+  // ==========================================================================
+  function svgSingleChargeLine() {
+    return `
+      <svg viewBox="0 0 460 120" role="img" aria-label="Esquema de una carga puntual positiva q1 y punto P sobre una recta horizontal a 3,0 metros">
+        <defs>
+          <marker id="arrNet1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vec-net)"/>
+          </marker>
+        </defs>
+        <line x1="30" y1="62" x2="430" y2="62" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- Carga q1 -->
+        <circle cx="110" cy="62" r="16" fill="var(--pos-color)"/>
+        <text x="110" y="67" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">+</text>
+        <text x="110" y="36" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₁ = +3,0 μC</text>
+        <!-- Punto P -->
+        <circle cx="310" cy="62" r="5.5" fill="var(--vec-net)"/>
+        <text x="310" y="46" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13" text-anchor="middle">P</text>
+        <!-- Vector E -->
+        <line x1="316" y1="62" x2="392" y2="62" stroke="var(--vec-net)" stroke-width="2.6" marker-end="url(#arrNet1)"/>
+        <text x="398" y="57" fill="var(--vec-net)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13">E</text>
+        <line x1="397" y1="45" x2="407" y2="45" stroke="var(--vec-net)" stroke-width="1.5"/>
+        <!-- Cota distancia -->
+        <line x1="110" y1="92" x2="310" y2="92" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="110" y1="86" x2="110" y2="98" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="310" y1="86" x2="310" y2="98" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <text x="210" y="109" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11.5" text-anchor="middle">r = 3,0 metros</text>
+      </svg>
+    `;
+  }
+
+  function svgCollinearMidpoint() {
+    return `
+      <svg viewBox="0 0 460 135" role="img" aria-label="Dos cargas puntuales positivas q1 y q2 sobre una recta horizontal con el punto P en el medio">
+        <defs>
+          <marker id="arrPos2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pos-color)"/>
+          </marker>
+        </defs>
+        <line x1="30" y1="68" x2="430" y2="68" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- Carga q1 -->
+        <circle cx="85" cy="68" r="16" fill="var(--pos-color)"/>
+        <text x="85" y="73" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">+</text>
+        <text x="85" y="42" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₁ = +5,0 μC</text>
+        <!-- Punto P en el medio -->
+        <circle cx="230" cy="68" r="5.5" fill="var(--vec-net)"/>
+        <text x="230" y="90" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13" text-anchor="middle">P</text>
+        <!-- Vectores E1 y E2 en carriles -->
+        <line x1="230" y1="48" x2="305" y2="48" stroke="var(--pos-color)" stroke-width="2.3" marker-end="url(#arrPos2)"/>
+        <text x="311" y="51" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₁</text>
+        <line x1="310" y1="40" x2="320" y2="40" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <line x1="230" y1="30" x2="180" y2="30" stroke="var(--pos-color)" stroke-width="2.3" marker-end="url(#arrPos2)"/>
+        <text x="158" y="33" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₂</text>
+        <line x1="157" y1="22" x2="167" y2="22" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <!-- Carga q2 -->
+        <circle cx="375" cy="68" r="16" fill="var(--pos-color)"/>
+        <text x="375" y="73" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">+</text>
+        <text x="375" y="42" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₂ = +3,0 μC</text>
+        <!-- Cotas -->
+        <line x1="85" y1="106" x2="230" y2="106" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="230" y1="106" x2="375" y2="106" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="85" y1="100" x2="85" y2="112" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="230" y1="100" x2="230" y2="112" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="375" y1="100" x2="375" y2="112" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <text x="157" y="123" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">1,0 metro</text>
+        <text x="302" y="123" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">1,0 metro</text>
+      </svg>
+    `;
+  }
+
+  function svgCollinearZeroPoint() {
+    return `
+      <svg viewBox="0 0 460 130" role="img" aria-label="Dos cargas puntuales positivas separadas 3,0 metros sobre el eje x buscando el punto de campo nulo">
+        <line x1="30" y1="62" x2="430" y2="62" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- q1 en x=0 -->
+        <circle cx="85" cy="62" r="16" fill="var(--pos-color)"/>
+        <text x="85" y="67" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">+</text>
+        <text x="85" y="36" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₁ = +1,0 μC (x = 0)</text>
+        <!-- Punto P a distancia x -->
+        <circle cx="185" cy="62" r="5.5" fill="var(--vec-net)"/>
+        <text x="185" y="45" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13" text-anchor="middle">P (E = 0)</text>
+        <!-- q2 en x=3,0 m -->
+        <circle cx="375" cy="62" r="16" fill="var(--pos-color)"/>
+        <text x="375" y="67" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">+</text>
+        <text x="375" y="36" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₂ = +4,0 μC (x = 3,0 m)</text>
+        <!-- Cotas x y (3,0 - x) -->
+        <line x1="85" y1="95" x2="185" y2="95" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="185" y1="95" x2="375" y2="95" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="85" y1="89" x2="85" y2="101" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="185" y1="89" x2="185" y2="101" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="375" y1="89" x2="375" y2="101" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <text x="135" y="114" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" text-anchor="middle">x</text>
+        <text x="280" y="114" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">3,0 − x</text>
+      </svg>
+    `;
+  }
+
+  function svgCollinearOppositeExternal() {
+    return `
+      <svg viewBox="0 0 460 135" role="img" aria-label="Dos cargas de signos opuestos sobre una recta y punto P situado a la derecha de ambas">
+        <defs>
+          <marker id="arrPosExt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pos-color)"/>
+          </marker>
+          <marker id="arrNegExt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--neg-color)"/>
+          </marker>
+        </defs>
+        <line x1="25" y1="68" x2="435" y2="68" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- q1 positiva -->
+        <circle cx="80" cy="68" r="16" fill="var(--pos-color)"/>
+        <text x="80" y="73" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">+</text>
+        <text x="80" y="42" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₁ = +8,0 μC</text>
+        <!-- q2 negativa -->
+        <circle cx="220" cy="68" r="16" fill="var(--neg-color)"/>
+        <text x="220" y="73" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="16" text-anchor="middle">−</text>
+        <text x="220" y="42" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="12" text-anchor="middle">q₂ = −2,0 μC</text>
+        <!-- Punto P a la derecha -->
+        <circle cx="350" cy="68" r="5.5" fill="var(--vec-net)"/>
+        <text x="350" y="88" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13" text-anchor="middle">P</text>
+        <!-- Vectores E1 (+x) y E2 (-x) -->
+        <line x1="350" y1="48" x2="412" y2="48" stroke="var(--pos-color)" stroke-width="2.3" marker-end="url(#arrPosExt)"/>
+        <text x="418" y="51" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₁</text>
+        <line x1="417" y1="40" x2="427" y2="40" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <line x1="350" y1="30" x2="288" y2="30" stroke="var(--neg-color)" stroke-width="2.3" marker-end="url(#arrNegExt)"/>
+        <text x="266" y="33" fill="var(--neg-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₂</text>
+        <line x1="265" y1="22" x2="275" y2="22" stroke="var(--neg-color)" stroke-width="1.4"/>
+        <!-- Cotas -->
+        <line x1="80" y1="106" x2="220" y2="106" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="220" y1="106" x2="350" y2="106" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="80" y1="100" x2="80" y2="112" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="220" y1="100" x2="220" y2="112" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <line x1="350" y1="100" x2="350" y2="112" stroke="var(--text-secondary)" stroke-width="1.3"/>
+        <text x="150" y="123" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">1,0 metro</text>
+        <text x="285" y="123" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">1,0 metro</text>
+      </svg>
+    `;
+  }
+
+  function svgDecompHorizontalAngle() {
+    return `
+      <svg viewBox="0 0 460 185" role="img" aria-label="Vector campo eléctrico E1 formando un ángulo de 60 grados respecto a la horizontal con sus proyecciones E1x y E1y">
+        <defs>
+          <marker id="arrNetAng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vec-net)"/>
+          </marker>
+          <marker id="arrCompX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pos-color)"/>
+          </marker>
+          <marker id="arrCompY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--neg-color)"/>
+          </marker>
+        </defs>
+        <!-- Ejes -->
+        <line x1="70" y1="150" x2="360" y2="150" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <line x1="120" y1="172" x2="120" y2="20" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="366" y="154" fill="var(--text-muted)" font-family="Inter, sans-serif" font-weight="700" font-size="12">x</text>
+        <text x="115" y="15" fill="var(--text-muted)" font-family="Inter, sans-serif" font-weight="700" font-size="12">y</text>
+        <!-- Proyecciones punteadas -->
+        <line x1="185" y1="150" x2="185" y2="38" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <line x1="120" y1="38" x2="185" y2="38" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <!-- Arco 60° respecto a la horizontal -->
+        <path d="M 154 150 A 34 34 0 0 0 137 120.5" fill="none" stroke="var(--vec-net)" stroke-width="1.8"/>
+        <text x="160" y="132" fill="var(--vec-net)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12">60°</text>
+        <!-- Componentes -->
+        <line x1="120" y1="150" x2="182" y2="150" stroke="var(--pos-color)" stroke-width="2.4" marker-end="url(#arrCompX)"/>
+        <text x="152" y="168" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12" text-anchor="middle">E₁x</text>
+        <line x1="120" y1="150" x2="120" y2="41" stroke="var(--neg-color)" stroke-width="2.4" marker-end="url(#arrCompY)"/>
+        <text x="95" y="95" fill="var(--neg-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12" text-anchor="middle">E₁y</text>
+        <!-- Vector E1 -->
+        <line x1="120" y1="150" x2="183" y2="41" stroke="var(--vec-net)" stroke-width="2.8" marker-end="url(#arrNetAng)"/>
+        <text x="194" y="42" fill="var(--vec-net)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13">E₁</text>
+        <line x1="193" y1="30" x2="203" y2="30" stroke="var(--vec-net)" stroke-width="1.5"/>
+        <text x="235" y="88" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="11.5">E₁ = 6,0 × 10³ N/C</text>
+        <text x="235" y="106" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11">Ángulo con la horizontal: 60°</text>
+      </svg>
+    `;
+  }
+
+  function svgNonCollinearRightAngle() {
+    return `
+      <svg viewBox="0 0 460 195" role="img" aria-label="Dos cargas no colineales q1 y q2 ubicadas en ángulo recto respecto al punto P">
+        <defs>
+          <marker id="arrOrthPos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pos-color)"/>
+          </marker>
+          <marker id="arrOrthNeg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--neg-color)"/>
+          </marker>
+          <marker id="arrOrthNet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vec-net)"/>
+          </marker>
+        </defs>
+        <!-- Líneas de acción ortogonales -->
+        <line x1="80" y1="140" x2="365" y2="140" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line x1="250" y1="20" x2="250" y2="170" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <!-- Cierre paralelogramo -->
+        <line x1="330" y1="140" x2="330" y2="80" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="250" y1="80" x2="330" y2="80" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <!-- Carga q1 positiva a la izquierda de P -->
+        <circle cx="110" cy="140" r="15" fill="var(--pos-color)"/>
+        <text x="110" y="145" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">+</text>
+        <text x="110" y="116" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle">q₁ = +4,0 μC</text>
+        <text x="180" y="157" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">r₁ = 3,0 m</text>
+        <!-- Carga q2 negativa arriba de P -->
+        <circle cx="250" cy="34" r="15" fill="var(--neg-color)"/>
+        <text x="250" y="39" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">−</text>
+        <text x="325" y="38" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" text-anchor="start">q₂ = −3,0 μC</text>
+        <text x="212" y="65" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">r₂ = 3,0 m</text>
+        <!-- Punto P en el vértice -->
+        <circle cx="250" cy="140" r="5.5" fill="var(--vec-net)"/>
+        <text x="236" y="156" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13">P</text>
+        <!-- Vectores E1 (+x), E2 (+y) y Resultante E -->
+        <line x1="250" y1="140" x2="326" y2="140" stroke="var(--pos-color)" stroke-width="2.4" marker-end="url(#arrOrthPos)"/>
+        <text x="336" y="144" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₁</text>
+        <line x1="335" y1="133" x2="345" y2="133" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <line x1="250" y1="140" x2="250" y2="83" stroke="var(--neg-color)" stroke-width="2.4" marker-end="url(#arrOrthNeg)"/>
+        <text x="230" y="96" fill="var(--neg-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₂</text>
+        <line x1="229" y1="85" x2="239" y2="85" stroke="var(--neg-color)" stroke-width="1.4"/>
+        <line x1="250" y1="140" x2="327" y2="82" stroke="var(--vec-net)" stroke-width="2.7" marker-end="url(#arrOrthNet)"/>
+        <text x="336" y="80" fill="var(--vec-net)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13">E</text>
+        <line x1="335" y1="68" x2="345" y2="68" stroke="var(--vec-net)" stroke-width="1.5"/>
+      </svg>
+    `;
+  }
+
+  function svgNonCollinearTriangle() {
+    return `
+      <svg viewBox="0 0 460 205" role="img" aria-label="Triángulo rectángulo 3-4-5 con carga q1 en el origen, carga q2 en el eje y, y punto P en el eje x">
+        <defs>
+          <marker id="arrTriPos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pos-color)"/>
+          </marker>
+          <marker id="arrTriNeg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--neg-color)"/>
+          </marker>
+        </defs>
+        <!-- Ejes -->
+        <line x1="55" y1="160" x2="410" y2="160" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <line x1="90" y1="185" x2="90" y2="20" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <!-- Hipotenusa q2 - P -->
+        <line x1="90" y1="55" x2="260" y2="160" stroke="var(--neg-color)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- Arco ángulo α respecto a la horizontal en P -->
+        <path d="M 225 160 A 35 35 0 0 1 230.2 141.6" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="210" y="149" fill="var(--accent)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">α</text>
+        <!-- q1 en origen -->
+        <circle cx="90" cy="160" r="14" fill="var(--pos-color)"/>
+        <text x="90" y="165" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">+</text>
+        <text x="45" y="182" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="11">q₁ = +1,6 μC</text>
+        <!-- q2 en eje y -->
+        <circle cx="90" cy="55" r="14" fill="var(--neg-color)"/>
+        <text x="90" y="60" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">−</text>
+        <text x="112" y="45" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="11">q₂ = −2,5 μC</text>
+        <!-- Punto P en eje x -->
+        <circle cx="260" cy="160" r="5.5" fill="var(--vec-net)"/>
+        <text x="260" y="180" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13" text-anchor="middle">P</text>
+        <!-- Vectores E1 y E2 en P -->
+        <line x1="260" y1="160" x2="345" y2="160" stroke="var(--pos-color)" stroke-width="2.4" marker-end="url(#arrTriPos)"/>
+        <text x="353" y="164" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₁</text>
+        <line x1="352" y1="153" x2="362" y2="153" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <line x1="260" y1="160" x2="195" y2="120" stroke="var(--neg-color)" stroke-width="2.4" marker-end="url(#arrTriNeg)"/>
+        <text x="174" y="116" fill="var(--neg-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₂</text>
+        <line x1="173" y1="105" x2="183" y2="105" stroke="var(--neg-color)" stroke-width="1.4"/>
+        <!-- Medidas lados -->
+        <text x="76" y="112" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">3,0 m</text>
+        <text x="175" y="177" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">4,0 metros</text>
+        <text x="190" y="96" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="start">r₂ = 5,0 m</text>
+      </svg>
+    `;
+  }
+
+  function svgNonCollinearSymmetricV() {
+    return `
+      <svg viewBox="0 0 460 195" role="img" aria-label="Dos cargas iguales positivas ubicadas simétricamente respecto al eje vertical con un punto P en el eje y">
+        <defs>
+          <marker id="arrSymPos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--pos-color)"/>
+          </marker>
+          <marker id="arrSymNet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vec-net)"/>
+          </marker>
+        </defs>
+        <!-- Ejes -->
+        <line x1="65" y1="155" x2="395" y2="155" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <line x1="230" y1="180" x2="230" y2="16" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <!-- Líneas de acción -->
+        <line x1="120" y1="155" x2="230" y2="95" stroke="var(--pos-color)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <line x1="340" y1="155" x2="230" y2="95" stroke="var(--pos-color)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <!-- Cargas q1 y q2 -->
+        <circle cx="120" cy="155" r="14" fill="var(--pos-color)"/>
+        <text x="120" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">+</text>
+        <text x="120" y="180" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="11" text-anchor="middle">q₁ = +2,0 μC</text>
+        <circle cx="340" cy="155" r="14" fill="var(--pos-color)"/>
+        <text x="340" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15" text-anchor="middle">+</text>
+        <text x="340" y="180" fill="var(--text-primary)" font-family="Inter, sans-serif" font-weight="700" font-size="11" text-anchor="middle">q₂ = +2,0 μC</text>
+        <!-- Punto P -->
+        <circle cx="230" cy="95" r="5.5" fill="var(--vec-net)"/>
+        <text x="214" y="99" fill="var(--text-primary)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13">P</text>
+        <!-- Vectores E1, E2 y resultante vertical E -->
+        <line x1="230" y1="95" x2="296" y2="59" stroke="var(--pos-color)" stroke-width="2.2" marker-end="url(#arrSymPos)"/>
+        <text x="303" y="58" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₁</text>
+        <line x1="302" y1="47" x2="312" y2="47" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <line x1="230" y1="95" x2="164" y2="59" stroke="var(--pos-color)" stroke-width="2.2" marker-end="url(#arrSymPos)"/>
+        <text x="142" y="58" fill="var(--pos-color)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="12">E₂</text>
+        <line x1="141" y1="47" x2="151" y2="47" stroke="var(--pos-color)" stroke-width="1.4"/>
+        <line x1="230" y1="95" x2="230" y2="26" stroke="var(--vec-net)" stroke-width="2.8" marker-end="url(#arrSymNet)"/>
+        <text x="240" y="34" fill="var(--vec-net)" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="13">E</text>
+        <line x1="239" y1="22" x2="249" y2="22" stroke="var(--vec-net)" stroke-width="1.5"/>
+        <text x="155" y="120" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10.5">r₁ = r₂ = 2,0 m · α = 30°</text>
+      </svg>
+    `;
+  }
+
+  // ==========================================================================
+  // BANCO DE PREGUNTAS DE INDAGACIÓN Y TRANSFERENCIA (CON ORIENTACIONES CV Y CT)
+  // ==========================================================================
+  const QUESTIONS_DATA = {
+    tab1: [
+      {
+        prompt: "1. Con una sola carga puntual positiva q₁ = +1,0 μC en el origen, observá las líneas de campo. ¿Cómo salen respecto a la carga?",
+        options: [
+          "Formando circunferencias concéntricas alrededor de la carga.",
+          "Radialmente hacia afuera en todas direcciones, incluyendo exactamente horizontal y vertical.",
+          "Apuntando radialmente hacia el centro de la carga positiva.",
+          "Únicamente hacia la derecha del eje horizontal."
+        ],
+        correct: 1,
+        feedback: "Las líneas de campo de una carga positiva aislada son radiales y salientes en todas las direcciones del espacio, manteniendo simetría estricta en los ejes horizontal y vertical."
+      },
+      {
+        prompt: "2. Invertí el signo de q₁ a −1,0 μC usando el deslizador. ¿Qué cambia en el vector campo eléctrico <span class='vec'>E</span> en el punto P?",
+        options: [
+          "El módulo <span class='mod'>E</span> se reduce a la mitad.",
+          "La dirección deja de ser radial y se vuelve tangente a una circunferencia.",
+          "El sentido del vector <span class='vec'>E</span> se invierte y pasa a apuntar hacia la carga negativa.",
+          "El campo eléctrico desaparece porque las cargas negativas no generan campo."
+        ],
+        correct: 2,
+        feedback: "Al mantener igual magnitud de carga y distancia, el módulo <span class='mod'>E</span> no cambia, pero al ser negativa la carga fuente, el campo apunta radialmente hacia ella."
+      },
+      {
+        prompt: "3. Con q₁ = +1,0 μC en el origen y P en x = 1,0 metro, el campo tiene cierto módulo. Si alejás P al doble de distancia (x = 2,0 metros), ¿qué sucede con el módulo <span class='mod'>E</span>?",
+        options: [
+          "Se reduce a la mitad.",
+          "Se mantiene constante en todo el espacio.",
+          "Aumenta al cuádruple.",
+          "Se reduce a la cuarta parte (1/4) por la dependencia inversa con r²."
+        ],
+        correct: 3,
+        feedback: "Como <span class='mod'>E</span> = k · |q| / r², al duplicar la distancia r (2r), el denominador se multiplica por 2² = 4, reduciendo el módulo del campo a la cuarta parte."
+      },
+      {
+        prompt: "4. Seleccioná el botón «Dos Iguales (+ / +)» y ubicá el sensor P exactamente en el punto medio (0,0 ; 0,0). ¿Qué ocurre con el campo resultante?",
+        options: [
+          "El campo neto es nulo (0,00 N/C) porque ambos vectores tienen igual módulo y sentidos opuestos.",
+          "Los campos se suman y duplican su intensidad en el centro.",
+          "Apunta verticalmente hacia arriba.",
+          "Solo actúa el campo de la carga más cercana."
+        ],
+        correct: 0,
+        feedback: "En el punto medio entre dos cargas iguales, los vectores <span class='vec'>E</span>₁ y <span class='vec'>E</span>₂ tienen igual módulo pero sentidos opuestos, anulándose mutuamente."
+      }
+    ],
+    tab2: [
+      {
+        prompt: "1. En el modelo base (q₁ = +4,0 μC en x = −1,50 metros y q₂ = −2,0 μC en x = +1,50 metros), ubicá P en el origen (0,0 ; 0,0). ¿Qué sentido tienen <span class='vec'>E</span>₁ y <span class='vec'>E</span>₂?",
+        options: [
+          "Ambos tienen sentido hacia la izquierda (−x).",
+          "<span class='vec'>E</span>₁ tiene sentido hacia +x (alejándose de q₁) y <span class='vec'>E</span>₂ también tiene sentido hacia +x (acercándose a q₂).",
+          "Tienen sentidos opuestos y se restan.",
+          "Tienen dirección vertical hacia +y."
+        ],
+        correct: 1,
+        feedback: "Como P está entre una carga positiva a la izquierda y una negativa a la derecha, ambos vectores tienen sentido hacia +x y sus módulos se suman."
+      },
+      {
+        prompt: "2. Mantené el modelo base con P en (0,0 ; 0,0), donde r₁ = 1,50 metros y r₂ = 1,50 metros. Usando k = 9,0 × 10⁹ N·m²/C², ¿cuál es el módulo <span class='mod'>E</span> del campo resultante?",
+        options: [
+          "8,00 × 10³ N/C",
+          "1,60 × 10⁴ N/C",
+          "2,40 × 10⁴ N/C",
+          "3,60 × 10⁴ N/C"
+        ],
+        correct: 2,
+        feedback: "<span class='mod'>E</span>₁ = (9,0×10⁹ · 4,0×10⁻⁶)/1,50² = 1,60×10⁴ N/C y <span class='mod'>E</span>₂ = (9,0×10⁹ · 2,0×10⁻⁶)/1,50² = 8,00×10³ N/C. Como ambos tienen sentido hacia +x, <span class='mod'>E</span> = 1,60×10⁴ + 8,00×10³ = 2,40×10⁴ N/C."
+      },
+      {
+        prompt: "3. Ahora desplazá el punto P sobre la misma recta hasta x = −2,50 metros (a la izquierda de q₁). ¿Qué relación existe entre los sentidos de <span class='vec'>E</span>₁ y <span class='vec'>E</span>₂?",
+        options: [
+          "Tienen sentidos opuestos: <span class='vec'>E</span>₁ hacia −x y <span class='vec'>E</span>₂ hacia +x.",
+          "Ambos tienen sentido hacia +x.",
+          "Ambos tienen sentido hacia −x.",
+          "Tienen direcciones perpendiculares entre sí."
+        ],
+        correct: 0,
+        feedback: "A la izquierda de ambas cargas, q₁ (+) repele con sentido hacia −x mientras q₂ (−) atrae con sentido hacia +x, por lo que sus componentes E₁x y E₂x tienen signos opuestos."
+      },
+      {
+        prompt: "4. Activá «Liberar plano 2D (y ≠ 0)» y colocá P fuera del eje x (por ejemplo en y = 1,0 metro). ¿Cómo se calcula el módulo <span class='mod'>E</span> del campo resultante?",
+        options: [
+          "Sumando directamente <span class='mod'>E</span>₁ + <span class='mod'>E</span>₂ sin importar el ángulo.",
+          "Multiplicando E_x · E_y.",
+          "Restando siempre el mayor módulo menos el menor.",
+          "Descomponiendo cada vector en E_ix y E_iy, sumando componentes (E_x y E_y) y calculando <span class='mod'>E</span> = <span class='sqrt'><span class='sqrt-rad'>√</span><span class='sqrt-body'>(E_x)² + (E_y)²</span></span>."
+        ],
+        correct: 3,
+        feedback: "La superposición siempre es una suma vectorial. Cuando los vectores no tienen la misma dirección, se suman sus componentes cartesianas E_x y E_y y luego se obtiene el módulo con <span class='mod'>E</span> = <span class='sqrt'><span class='sqrt-rad'>√</span><span class='sqrt-body'>(E_x)² + (E_y)²</span></span>."
+      }
+    ],
+    tab3_CV: [
+      {
+        prompt: "Problema 1 (CV · Una carga puntual): Observá el esquema. Calculá el módulo <span class='mod'>E</span> del campo eléctrico creado por la carga puntual q₁ = +3,0 μC en el punto P situado a 3,0 metros de distancia en el vacío.",
+        diagram: svgSingleChargeLine(),
+        diagramCaption: "Esquema 1: Carga puntual q₁ = +3,0 μC y punto sensor P a 3,0 metros sobre la horizontal.",
+        options: [
+          "9,0 × 10³ N/C",
+          "3,0 × 10³ N/C",
+          "1,0 × 10³ N/C",
+          "2,7 × 10⁴ N/C"
+        ],
+        correct: 1,
+        feedback: "<span class='mod'>E</span> = (9,0 × 10⁹ · 3,0 × 10⁻⁶) / (3,0)² = 27000 / 9,0 = 3,0 × 10³ N/C con sentido hacia +x (alejándose de q₁)."
+      },
+      {
+        prompt: "Problema 2 (CV · Dos cargas positivas en una misma recta): Dos cargas puntuales q₁ = +5,0 μC y q₂ = +3,0 μC están separadas 2,0 metros sobre una recta horizontal. ¿Cuál es el módulo <span class='mod'>E</span> y el sentido del campo resultante en el punto medio P entre ambas?",
+        diagram: svgCollinearMidpoint(),
+        diagramCaption: "Esquema 2: Vectores <span class='vec'>E</span>₁ (hacia +x) y <span class='vec'>E</span>₂ (hacia −x) en el punto medio P.",
+        options: [
+          "7,2 × 10⁴ N/C con sentido hacia +x",
+          "4,5 × 10⁴ N/C con sentido hacia −x",
+          "1,8 × 10⁴ N/C con sentido hacia +x",
+          "0,0 N/C (campo nulo)"
+        ],
+        correct: 2,
+        feedback: "En el punto medio (r = 1,0 metro para cada carga): <span class='mod'>E</span>₁ = 4,5×10⁴ N/C hacia +x y <span class='mod'>E</span>₂ = 2,7×10⁴ N/C hacia −x. Al tener sentidos opuestos: <span class='mod'>E</span> = 4,5×10⁴ − 2,7×10⁴ = 1,8 × 10⁴ N/C con sentido hacia +x."
+      },
+      {
+        prompt: "Problema 3 (CV · Punto de campo nulo sobre una recta): Dos cargas positivas q₁ = +1,0 μC y q₂ = +4,0 μC están sobre el eje x en x₁ = 0 y x₂ = 3,0 metros. ¿A qué distancia x de q₁ (entre ambas cargas) se anula el campo eléctrico resultante?",
+        diagram: svgCollinearZeroPoint(),
+        diagramCaption: "Esquema 3: Búsqueda del punto P entre q₁ y q₂ donde <span class='vec'>E</span>₁ y <span class='vec'>E</span>₂ se equilibran.",
+        options: [
+          "x = 1,0 metro",
+          "x = 1,5 metros",
+          "x = 2,0 metros",
+          "x = 0,5 metros"
+        ],
+        correct: 0,
+        feedback: "Para que <span class='mod'>E</span>₁ = <span class='mod'>E</span>₂, debe cumplirse 1,0 / x² = 4,0 / (3,0 − x)², de donde 3,0 − x = 2x ⇒ 3x = 3,0 ⇒ x = 1,0 metro."
+      },
+      {
+        prompt: "Problema 4 (CV · Punto exterior sobre la misma recta): Según el dibujo, q₁ = +8,0 μC y q₂ = −2,0 μC están separadas 1,0 metro sobre una recta, y el punto P está 1,0 metro a la derecha de q₂ (a 2,0 metros de q₁). ¿Cuál es el módulo <span class='mod'>E</span> y el sentido del campo neto en P?",
+        diagram: svgCollinearOppositeExternal(),
+        diagramCaption: "Esquema 4: Cargas colineales de distinto signo y punto P situado a la derecha de ambas.",
+        options: [
+          "3,6 × 10⁴ N/C con sentido hacia −x",
+          "0,0 N/C porque ambos campos tienen igual módulo y sentidos opuestos",
+          "1,8 × 10⁴ N/C con sentido hacia +x",
+          "5,4 × 10⁴ N/C con sentido hacia +x"
+        ],
+        correct: 1,
+        feedback: "<span class='mod'>E</span>₁ = (9,0×10⁹ · 8,0×10⁻⁶)/(2,0)² = 1,8×10⁴ N/C hacia +x, y <span class='mod'>E</span>₂ = (9,0×10⁹ · 2,0×10⁻⁶)/(1,0)² = 1,8×10⁴ N/C hacia −x. Al tener igual módulo y sentidos opuestos, el campo resultante es nulo (0,0 N/C)."
+      }
+    ],
+    tab3_CT: [
+      {
+        prompt: "Problema 1 (CT · Descomposición respecto a la horizontal): Observá el dibujo. Un vector campo eléctrico <span class='vec'>E</span>₁ tiene módulo <span class='mod'>E</span>₁ = 6,0 × 10³ N/C y forma un ángulo de 60° respecto a la horizontal (con sentidos hacia +x y +y). ¿Cuáles son sus componentes E₁x y E₁y?",
+        diagram: svgDecompHorizontalAngle(),
+        diagramCaption: "Esquema 1: Proyecciones horizontal (E₁x) y vertical (E₁y) con ángulo de 60° respecto a la horizontal.",
+        options: [
+          "E₁x = +5,2 × 10³ N/C ; E₁y = +3,0 × 10³ N/C",
+          "E₁x = +3,0 × 10³ N/C ; E₁y = +5,2 × 10³ N/C",
+          "E₁x = +6,0 × 10³ N/C ; E₁y = 0,0 N/C",
+          "E₁x = −3,0 × 10³ N/C ; E₁y = +5,2 × 10³ N/C"
+        ],
+        correct: 1,
+        feedback: "E₁x = 6,0×10³ · cos(60°) = +3,0 × 10³ N/C y E₁y = 6,0×10³ · sen(60°) ≈ +5,2 × 10³ N/C."
+      },
+      {
+        prompt: "Problema 2 (CT · Cargas no colineales en direcciones perpendiculares): En el esquema, q₁ = +4,0 μC está 3,0 metros a la izquierda de P y q₂ = −3,0 μC está 3,0 metros por encima de P. Calculá el módulo <span class='mod'>E</span> del campo eléctrico resultante en P.",
+        diagram: svgNonCollinearRightAngle(),
+        diagramCaption: "Esquema 2: Configuración no colineal con <span class='vec'>E</span>₁ hacia +x y <span class='vec'>E</span>₂ hacia +y.",
+        options: [
+          "7,0 × 10³ N/C",
+          "1,0 × 10³ N/C",
+          "5,0 × 10³ N/C",
+          "2,5 × 10³ N/C"
+        ],
+        correct: 2,
+        feedback: "<span class='mod'>E</span>₁ = (9,0×10⁹ · 4,0×10⁻⁶)/(3,0)² = 4,0×10³ N/C (hacia +x) y <span class='mod'>E</span>₂ = (9,0×10⁹ · 3,0×10⁻⁶)/(3,0)² = 3,0×10³ N/C (hacia +y). Como son perpendiculares: <span class='mod'>E</span> = <span class='sqrt'><span class='sqrt-rad'>√</span><span class='sqrt-body'>(4,0×10³)² + (3,0×10³)²</span></span> = 5,0 × 10³ N/C."
+      },
+      {
+        prompt: "Problema 3 (CT · Cargas no colineales en triángulo rectángulo): Según el dibujo, q₁ = +1,6 μC está en (0 ; 0), q₂ = −2,5 μC está en (0 ; 3,0 m) y el punto P está en (4,0 m ; 0), de modo que r₂ = 5,0 metros y el ángulo α respecto a la horizontal cumple cos(α) = 0,80 y sen(α) = 0,60. ¿Cuáles son las componentes netas E_x y E_y en P?",
+        diagram: svgNonCollinearTriangle(),
+        diagramCaption: "Esquema 3: Cargas no colineales formando un triángulo rectángulo de lados 3,0 m, 4,0 m y 5,0 m.",
+        options: [
+          "E_x = +1,8 × 10² N/C ; E_y = +5,4 × 10² N/C",
+          "E_x = +1,62 × 10³ N/C ; E_y = −5,4 × 10² N/C",
+          "E_x = +9,0 × 10² N/C ; E_y = +9,0 × 10² N/C",
+          "E_x = −7,2 × 10² N/C ; E_y = +5,4 × 10² N/C"
+        ],
+        correct: 0,
+        feedback: "<span class='mod'>E</span>₁ = (9,0×10⁹ · 1,6×10⁻⁶)/4,0² = 900 N/C hacia +x (E₁x = +900 N/C, E₁y = 0). <span class='mod'>E</span>₂ = (9,0×10⁹ · 2,5×10⁻⁶)/5,0² = 900 N/C hacia q₂ (E₂x = −900·0,80 = −720 N/C, E₂y = +900·0,60 = +540 N/C). Sumando: E_x = +180 N/C (+1,8×10² N/C) y E_y = +540 N/C (+5,4×10² N/C)."
+      },
+      {
+        prompt: "Problema 4 (CT · Simetría no colineal y sentido del campo resultante): Dos cargas iguales q₁ = +2,0 μC y q₂ = +2,0 μC se ubican simétricamente respecto al eje vertical, ambas a 2,0 metros del punto P y formando un ángulo α = 30° respecto a la horizontal. ¿Cuál es el módulo <span class='mod'>E</span> y el sentido del campo resultante en P?",
+        diagram: svgNonCollinearSymmetricV(),
+        diagramCaption: "Esquema 4: Superposición simétrica de dos cargas positivas no colineales.",
+        options: [
+          "9,0 × 10³ N/C con sentido hacia +y (arriba)",
+          "4,5 × 10³ N/C con sentido hacia +y (arriba)",
+          "7,8 × 10³ N/C con sentido hacia +x (derecha)",
+          "0,0 N/C porque las cargas son iguales"
+        ],
+        correct: 1,
+        feedback: "<span class='mod'>E</span>₁ = <span class='mod'>E</span>₂ = (9,0×10⁹ · 2,0×10⁻⁶)/(2,0)² = 4,5×10³ N/C. Por simetría, las componentes horizontales E₁x y E₂x se anulan (E_x = 0) y las verticales se suman: E_y = 2 · 4,5×10³ · sen(30°) = 4,5 × 10³ N/C con sentido hacia +y."
+      }
+    ]
+  };
+
+  let currentTrack = 'CV';
+
+  const scoresState = {
+    tab1: Array(QUESTIONS_DATA.tab1.length).fill(null),
+    tab2: Array(QUESTIONS_DATA.tab2.length).fill(null),
+    tab3: Array(QUESTIONS_DATA.tab3_CV.length).fill(null)
+  };
+
+  // Mezcla aleatoria de opciones (Fisher-Yates) preservando el índice de la respuesta correcta
+  function shuffleQuestionOptions(q) {
+    const indices = q.options.map((_, idx) => idx);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return {
+      ...q,
+      options: indices.map(i => q.options[i]),
+      correct: indices.indexOf(q.correct)
+    };
+  }
+
+  function updateScoresUI() {
+    ['tab1', 'tab2', 'tab3'].forEach(tabKey => {
+      const arr = scoresState[tabKey];
+      const correctCount = arr.filter(v => v === true).length;
+      const score10 = arr.length > 0 ? (correctCount / arr.length) * 10 : 0;
+      const badgeId = tabKey === 'tab1' ? 'scoreBadgeTab1' : (tabKey === 'tab2' ? 'scoreBadgeTab2' : 'scoreBadgeTab3');
+      const prefix = tabKey === 'tab1'
+        ? 'Puntaje Pestaña 1: '
+        : (tabKey === 'tab2' ? 'Puntaje Pestaña 2: ' : `Puntaje Práctica (${currentTrack}): `);
+      document.getElementById(badgeId).textContent = `${prefix}${score10.toFixed(1)} / 10`;
+    });
+
+    const all = [...scoresState.tab1, ...scoresState.tab2, ...scoresState.tab3];
+    const totalCorrect = all.filter(v => v === true).length;
+    const global10 = all.length > 0 ? (totalCorrect / all.length) * 10 : 0;
+    document.getElementById('globalScoreDisplay').textContent = `${global10.toFixed(1)} / 10`;
+  }
+
+  function renderQuestions(dataKey, scoreKey, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    const list = QUESTIONS_DATA[dataKey];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    list.forEach((rawQ, qIdx) => {
+      const q = shuffleQuestionOptions(rawQ);
+      const card = document.createElement('div');
+      card.className = 'question-card';
+
+      const promptEl = document.createElement('div');
+      promptEl.className = 'q-prompt';
+      promptEl.innerHTML = q.prompt;
+      card.appendChild(promptEl);
+
+      if (q.diagram) {
+        const diagBox = document.createElement('div');
+        diagBox.className = 'q-diagram-box';
+        diagBox.innerHTML = q.diagram + (q.diagramCaption ? `<div class="q-diagram-caption">${q.diagramCaption}</div>` : '');
+        card.appendChild(diagBox);
+      }
+
+      const optsList = document.createElement('div');
+      optsList.className = 'options-list';
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback-box';
+
+      q.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-letter">${letters[oIdx]}</span><span>${optText}</span>`;
+
+        btn.addEventListener('click', () => {
+          const allBtns = optsList.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => { b.disabled = true; });
+
+          const isRight = oIdx === q.correct;
+          scoresState[scoreKey][qIdx] = isRight;
+
+          if (isRight) {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box show ok';
+            fb.innerHTML = `<strong>¡Correcto!</strong> ${q.feedback}`;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[q.correct].classList.add('correct');
+            fb.className = 'feedback-box show err';
+            fb.innerHTML = `<strong>Respuesta incorrecta.</strong> ${q.feedback}`;
+          }
+          updateScoresUI();
+        });
+
+        optsList.appendChild(btn);
+      });
+
+      card.appendChild(optsList);
+      card.appendChild(fb);
+      container.appendChild(card);
+
+      if (qIdx < list.length - 1) {
+        const hr = document.createElement('hr');
+        hr.className = 'q-divider';
+        container.appendChild(hr);
+      }
+    });
+  }
+
+  function selectPracticeTrack(track) {
+    currentTrack = track;
+    document.getElementById('btnTrackCV').classList.toggle('active', track === 'CV');
+    document.getElementById('btnTrackCT').classList.toggle('active', track === 'CT');
+
+    const descEl = document.getElementById('trackDescText');
+    if (track === 'CV') {
+      descEl.innerHTML = '<strong>Ciencias de la Vida (CV):</strong> Cargas puntuales situadas sobre una misma recta (superposición colineal en una dimensión).';
+      scoresState.tab3 = Array(QUESTIONS_DATA.tab3_CV.length).fill(null);
+      renderQuestions('tab3_CV', 'tab3', 'questionsTab3');
+    } else {
+      descEl.innerHTML = '<strong>Ciencia y Tecnología (CT):</strong> Cargas no colineales en el plano, descomposición trigonométrica respecto a la horizontal y superposición vectorial en 2D.';
+      scoresState.tab3 = Array(QUESTIONS_DATA.tab3_CT.length).fill(null);
+      renderQuestions('tab3_CT', 'tab3', 'questionsTab3');
+    }
+    updateScoresUI();
+  }
+
+  document.getElementById('btnTrackCV').addEventListener('click', () => selectPracticeTrack('CV'));
+  document.getElementById('btnTrackCT').addEventListener('click', () => selectPracticeTrack('CT'));
+
+  // Inicialización general
+  renderQuestions('tab1', 'tab1', 'questionsTab1');
+  renderQuestions('tab2', 'tab2', 'questionsTab2');
+  selectPracticeTrack('CV');
+  renderTab1();
+  rebuildChargesUI2();
+  renderTab2();
+  renderMathTab();
+})();
+</script>
+</body>
+</html>
